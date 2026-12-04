@@ -269,16 +269,20 @@
         }
 
         .lightbox-btn {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(28, 25, 23, 0.55);
+            border: 2px solid rgba(255, 255, 255, 0.55);
             color: #fff;
+            font-weight: 700;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
         }
 
         .lightbox-btn:hover {
-            background: rgba(255, 255, 255, 0.24);
+            background: rgba(242, 100, 64, 0.92);
+            border-color: #fff;
             transform: scale(1.06);
         }
 
@@ -294,6 +298,13 @@
                 font-size: 11pt;
             }
             .no-print {
+                display: none !important;
+            }
+            /* Ảnh & video không in được -> ẩn toàn bộ phần Gallery khi in CV */
+            #gallery,
+            #gallery-photos,
+            #gallery-videos,
+            #hero-avatar {
                 display: none !important;
             }
             .print-shadow-none {
@@ -480,8 +491,7 @@
                         <div class="portrait-deco absolute -inset-3 bg-gradient-to-tr from-coral-100 via-amberSoft-100 to-sageSoft-100 rounded-[2rem] transform rotate-2"></div>
                         
                         <div class="relative bg-white p-4 rounded-[1.75rem] shadow-lg border border-stone-100 print-shadow-none">
-                            <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#FFF6EC] via-[#FFE9D6] to-[#FAD8C3] relative flex items-end justify-center">
-                                <!-- Minh họa nữ đầu bếp Sushi phong cách Anime (SVG chất lượng cao, không phụ thuộc link ngoài) -->
+                            <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#FFF6EC] via-[#FFE9D6] to-[#FAD8C3] relative flex items-end justify-center">                                <!-- Minh họa nữ đầu bếp Sushi phong cách Anime (SVG chất lượng cao, không phụ thuộc link ngoài) -->
                                 <svg id="hero-illustration" viewBox="0 0 400 480" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anime Illustration Sushi-Meisterin">
                                     <defs>
                                         <linearGradient id="bgWarm" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -605,15 +615,17 @@
                                 <!-- Ảnh đại diện do người dùng tải lên từ trang Cài đặt (ẩn mặc định) -->
                                 <img id="hero-avatar" src="" alt=""
                                      class="hidden absolute inset-0 w-full h-full object-cover">
+                            </div>
 
-                                <!-- Thẻ nổi góc dưới ảnh -->
-                                <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-3.5 rounded-xl shadow-sm border border-stone-100">
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <p class="font-heading font-bold text-stone-900 text-sm">Đào Thị Hương Liên</p>
-                                            <p class="text-xs text-stone-500" data-i18n="photo_sub">Geb. 25.09.1991 • Potsdam</p>
+                            <!-- Thẻ thông tin: nằm HOÀN TOÀN dưới ảnh trên mobile (không che ảnh), đè lên ảnh từ sm trở lên -->
+                            <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 z-10">
+                                <div class="bg-white/95 backdrop-blur-sm p-3 rounded-xl shadow-sm border border-stone-100 sm:p-3.5 sm:rounded-xl">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="font-heading font-bold text-stone-900 text-sm truncate">Đào Thị Hương Liên</p>
+                                            <p class="text-xs text-stone-500 truncate" data-i18n="photo_sub">Geb. 25.09.1991 • Potsdam</p>
                                         </div>
-                                        <span class="text-xl" title="Sushi & Fine Dining">🍣</span>
+                                        <span class="text-xl shrink-0" title="Sushi & Fine Dining">🍣</span>
                                     </div>
                                 </div>
                             </div>
@@ -2150,21 +2162,21 @@
     <div id="lightbox" class="lightbox-backdrop fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 no-print"
          role="dialog" aria-modal="true" aria-label="Xem truoc">
         <button id="lb-close" type="button"
-                class="lightbox-btn absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full flex items-center justify-center z-10"
-                aria-label="Dong">
-            <i data-lucide="x" class="w-5 h-5"></i>
+                class="lightbox-btn absolute top-4 right-4 sm:top-6 sm:right-6 w-12 h-12 rounded-full flex items-center justify-center z-10"
+                aria-label="Đóng">
+            <span class="text-2xl font-bold leading-none select-none">&times;</span>
         </button>
 
         <button id="lb-prev" type="button"
-                class="lightbox-btn absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-10"
-                aria-label="Truoc">
-            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                class="lightbox-btn absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center z-10"
+                aria-label="Ảnh trước">
+            <span class="text-3xl font-bold leading-none select-none">&lt;</span>
         </button>
 
         <button id="lb-next" type="button"
-                class="lightbox-btn absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-10"
-                aria-label="Sau">
-            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                class="lightbox-btn absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center z-10"
+                aria-label="Ảnh sau">
+            <span class="text-3xl font-bold leading-none select-none">&gt;</span>
         </button>
 
         <div class="lightbox-panel flex flex-col items-center gap-3 sm:gap-4 w-full max-w-4xl">
