@@ -81,11 +81,12 @@
 
         /* ============ TỐI ƯU GIAO DIỆN DI ĐỘNG (MOBILE) ============ */
 
-        /* 1. Ngăn tràn ngang toàn trang: mọi phần tử không vượt quá bề rộng viewport */
+        /* 1. Ngăn tràn ngang toàn trang: mọi phần tử không vượt quá bề rộng viewport
+              Dùng `clip` thay vì `hidden` để KHÔNG tạo scroll container (làm hỏng position: sticky của header) */
         html,
         body {
             max-width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* 2. Menu di động (mobile drawer) - ẩn mặc định, hiện khi bật */
@@ -219,6 +220,13 @@
             }
         }
 
+        /* 8. Header co dinh: cac muc can duong offset khi bam link/anchor */
+        section[id],
+        [id^="gallery"],
+        #hero-badges {
+            scroll-margin-top: 5rem;
+        }
+
         /* 6. Trên màn hình lớn, nhãn đầy đủ luôn hiện */
         @media (min-width: 360px) {
             #brand-short {
@@ -277,8 +285,9 @@
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-            /* Chỉ đổi màu khi hover - KHÔNG dịch chuyển/phóng to nút */
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            /* Chỉ đổi màu khi hover - KHÔNG dịch chuyển/phóng to nút
+               Thêm opacity để fade mượt khi tự ẩn khi video đang chạy */
+            transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
         }
 
         .lightbox-btn:hover {
@@ -288,6 +297,33 @@
 
         .lightbox-btn:active {
             background: rgba(217, 78, 43, 0.95);
+        }
+
+        /* --- Mobile: nut nho, mo, khong che noi dung --- */
+        @media (max-width: 639px) {
+            .lightbox-btn {
+                width: 2.25rem !important;
+                height: 2.25rem !important;
+                background: rgba(28, 25, 23, 0.38);
+                border-width: 1px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            }
+
+            .lightbox-btn span {
+                font-size: 1.25rem !important;
+            }
+
+            /* Khi video dang chay: an luon bo dieu khien de khong che video */
+            .lightbox-backdrop.lb-ui-hidden .lightbox-btn {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        /* Desktop: cung tu an khi video chay */
+        .lightbox-backdrop.lb-ui-hidden .lightbox-btn {
+            opacity: 0;
+            pointer-events: none;
         }
 
         /* Tối ưu giao diện khi bấm nút In / Lưu PDF */
@@ -329,7 +365,7 @@
     </div>
 
     <!-- Thanh điều hướng (Sticky Header) -->
-    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-stone-200/70 no-print">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200/70 no-print shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Tên thương hiệu cá nhân -->
             <a href="#" class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-stone-900 flex items-center gap-2 shrink-0">
@@ -397,7 +433,7 @@
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-[68px] sm:pt-[68px]">
 
         <!-- 1. HERO SECTION (Phong cách Ali Abdaal thân thiện, cởi mở) -->
         <section class="pt-10 pb-14 sm:pt-16 sm:pb-20">
@@ -1471,11 +1507,38 @@
     <!-- Footer tối giản -->
     <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 border-t border-stone-200/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
         <p>© 2026 Đào Thị Hương Liên • Potsdam, Deutschland</p>
-        <p data-i18n="footer_note">Digitaler Lebenslauf & Portfolio • Stand: 04.12.2026</p>
+        <p data-i18n="footer_note">Digitaler Lebenslauf & Portfolio • Stand: 04.12.2026 • von DeVi</p>
     </footer>
 
     <!-- Script xử lý đa ngôn ngữ (DE / EN / ZH / VI) và tiện ích -->
     <script>
+        // ================================================================
+        // F5 / tai lai trang -> LUON quay ve dau trang (khong khoi phuc vi tri cu)
+        // ================================================================
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        function scrollToTopOnLoad() {
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            if (window.location.hash) {
+                // Neu mo bang duong dan #anchor -> giu nguyen, khong cuon
+                return;
+            }
+            // Tắt smooth-scroll tạm thời để nhảy về đầu ngay lập tức
+            const htmlEl = document.documentElement;
+            const prevBehavior = htmlEl.style.scrollBehavior;
+            htmlEl.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            htmlEl.style.scrollBehavior = prevBehavior;
+        }
+
+        scrollToTopOnLoad();
+        window.addEventListener('beforeunload', scrollToTopOnLoad);
+        window.addEventListener('load', scrollToTopOnLoad);
+
         // Khởi tạo icons Lucide
         lucide.createIcons();
 
@@ -1628,7 +1691,7 @@
                 contact_relocation: "<strong>Einsatzort:</strong> Bundesweit (bei Unterstützung bei der Wohnungssuche / Personalunterkunft)",
                 contact_phone_label: "Telefon / WhatsApp",
                 contact_download_btn: "Lebenslauf drucken / als PDF speichern",
-                footer_note: "Digitaler Lebenslauf & Portfolio • Stand: 04.12.2026",
+                footer_note: "Digitaler Lebenslauf & Portfolio • Stand: 04.12.2026 • von DeVi",
                 toast_email: "E-Mail-Adresse kopiert!",
                 toast_phone: "Telefonnummer kopiert!"
             },
@@ -1725,7 +1788,7 @@
                 contact_relocation: "<strong>Preferred Location:</strong> Nationwide in Germany (with support for housing / staff accommodation)",
                 contact_phone_label: "Phone / WhatsApp",
                 contact_download_btn: "Print CV / Save as PDF",
-                footer_note: "Digital CV & Portfolio • Updated: 04.12.2026",
+                footer_note: "Digital CV & Portfolio • Updated: 04.12.2026 • by DeVi",
                 toast_email: "Email address copied!",
                 toast_phone: "Phone number copied!"
             },
@@ -1822,7 +1885,7 @@
                 contact_relocation: "<strong>期望工作地点：</strong> 德国全境（需协助找房或提供员工宿舍）",
                 contact_phone_label: "电话 / WhatsApp",
                 contact_download_btn: "打印简历 / 保存为 PDF",
-                footer_note: "在线个人简历与作品集 • 更新日期：2026年12月4日",
+                footer_note: "在线个人简历与作品集 • 更新日期：2026年12月4日 • 由 DeVi 制作",
                 toast_email: "已复制电子邮箱！",
                 toast_phone: "已复制电话号码！"
             },
@@ -1919,7 +1982,7 @@
                 contact_relocation: "<strong>Nơi làm việc:</strong> Toàn nước Đức (Bundesweit – khi có hỗ trợ tìm nhà / chỗ ở nhân viên)",
                 contact_phone_label: "Điện thoại / WhatsApp",
                 contact_download_btn: "In CV hoặc lưu thành file PDF",
-                footer_note: "CV Trực tuyến & Hồ sơ năng lực • Cập nhật: 04.12.2026",
+                footer_note: "CV Trực tuyến & Hồ sơ năng lực • Cập nhật: 04.12.2026 • bởi DeVi",
                 toast_email: "Đã sao chép Email!",
                 toast_phone: "Đã sao chép Số điện thoại!"
             }
@@ -2123,6 +2186,23 @@
             renderLightbox();
         }
 
+        // ---- Auto-hide dieu khien lightbox khi video dang chay ----
+        let lbUiTimer = null;
+
+        function showLightboxUI(autoHide) {
+            if (!lightbox.el) return;
+            lightbox.el.classList.remove('lb-ui-hidden');
+            clearTimeout(lbUiTimer);
+            if (autoHide) {
+                lbUiTimer = setTimeout(() => {
+                    const v = document.getElementById('lb-video');
+                    if (lightbox.isOpen && v && !v.paused && !v.ended) {
+                        lightbox.el.classList.add('lb-ui-hidden');
+                    }
+                }, 2200);
+            }
+        }
+
         function closeLightbox() {
             if (!lightbox.el) return;
             lightbox.isOpen = false;
@@ -2152,6 +2232,8 @@
                 imgEl.classList.remove('hidden');
                 imgEl.src = item.src;
                 imgEl.alt = 'Mon an ' + (lightbox.index + 1);
+                // Ảnh: luôn hiện điều khiển (không tự ẩn)
+                showLightboxUI(false);
             } else {
                 imgEl.classList.add('hidden');
                 videoEl.classList.remove('hidden');
@@ -2162,6 +2244,8 @@
                 // Người dùng bấm nút Play trên player để xem kèm âm thanh.
                 videoEl.muted = false;
                 videoEl.load();
+                // Video chua bat -> an dieu khien, chi hien khi nguoi dung cham
+                showLightboxUI(false);
             }
 
             const isVideo = item.type === 'video';
@@ -2171,7 +2255,36 @@
             counter.textContent = (lightbox.index + 1) + ' / ' + lightbox.items.length;
         }
 
-        document.addEventListener('DOMContentLoaded', initLightbox);
+        function initLightboxUI() {
+            const el = lightbox.el;
+            if (!el) return;
+            const video = document.getElementById('lb-video');
+
+            // Khi video bat -> an bo dieu khien (khong che noi dung video)
+            if (video) {
+                video.addEventListener('play', () => showLightboxUI(true));
+                video.addEventListener('pause', () => showLightboxUI(false));
+                video.addEventListener('ended', () => showLightboxUI(false));
+            }
+
+            // Cham vao nen / chuot di -> hien lai dieu khien
+            el.addEventListener('click', (e) => {
+                if (e.target === el) showLightboxUI(false);
+            });
+            el.addEventListener('mousemove', () => showLightboxUI(false));
+            el.addEventListener('touchstart', () => showLightboxUI(false), { passive: true });
+
+            // Nut dieu khien: bam xong hien lai roi an lai neu video dang chay
+            ['lb-close', 'lb-prev', 'lb-next'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.addEventListener('click', () => setTimeout(() => showLightboxUI(true), 50));
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initLightbox();
+            initLightboxUI();
+        });
     </script>
     <!-- ================================================================
          LIGHTBOX: xem anh & video toan man hinh
@@ -2179,19 +2292,19 @@
     <div id="lightbox" class="lightbox-backdrop fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 no-print"
          role="dialog" aria-modal="true" aria-label="Xem truoc">
         <button id="lb-close" type="button"
-                class="lightbox-btn absolute top-4 right-4 sm:top-6 sm:right-6 w-12 h-12 rounded-full flex items-center justify-center z-10"
+                class="lightbox-btn absolute top-3 right-3 sm:top-6 sm:right-6 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-10"
                 aria-label="Đóng">
             <span class="text-2xl font-bold leading-none select-none">&times;</span>
         </button>
 
         <button id="lb-prev" type="button"
-                class="lightbox-btn absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center z-10"
+                class="lightbox-btn absolute left-1 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center z-10"
                 aria-label="Ảnh trước">
             <span class="text-3xl font-bold leading-none select-none">&lt;</span>
         </button>
 
         <button id="lb-next" type="button"
-                class="lightbox-btn absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center z-10"
+                class="lightbox-btn absolute right-1 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center z-10"
                 aria-label="Ảnh sau">
             <span class="text-3xl font-bold leading-none select-none">&gt;</span>
         </button>
