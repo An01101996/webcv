@@ -239,6 +239,53 @@
             }
         }
 
+        /* ================================================================
+           LIGHTBOX (xem ảnh & video toàn màn hình)
+           ================================================================ */
+        .lightbox-backdrop {
+            background: rgba(28, 25, 23, 0.92);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .lightbox-backdrop.is-open {
+            display: flex;
+            animation: lbFade 0.22s ease-out;
+        }
+
+        @keyframes lbFade {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .lightbox-panel {
+            animation: lbZoom 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            max-height: 88vh;
+        }
+
+        @keyframes lbZoom {
+            from { opacity: 0; transform: scale(0.94) translateY(12px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .lightbox-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: scale(1.06);
+        }
+
+        .lightbox-btn:active {
+            transform: scale(0.96);
+        }
+
         /* Tối ưu giao diện khi bấm nút In / Lưu PDF */
         @media print {
             body {
@@ -284,6 +331,7 @@
             <!-- Menu điều hướng nhanh (Desktop) -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
                 <a href="#expertise" class="hover:text-coral-600 transition-colors" data-i18n="nav_expertise">Kompetenzen</a>
+                <a href="#gallery" class="hover:text-coral-600 transition-colors" data-i18n="nav_gallery">Galerie</a>
                 <a href="#experience" class="hover:text-coral-600 transition-colors" data-i18n="nav_experience">Erfahrung</a>
                 <a href="#education" class="hover:text-coral-600 transition-colors" data-i18n="nav_education">Qualifikation</a>
                 <a href="#contact" class="hover:text-coral-600 transition-colors" data-i18n="nav_contact">Kontakt</a>
@@ -325,6 +373,7 @@
         <div id="mobile-menu" class="md:hidden border-t border-stone-200/70 bg-cream/95 backdrop-blur-md">
             <nav class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-col text-sm font-medium text-stone-700">
                 <a href="#expertise" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_expertise">Kompetenzen</a>
+                <a href="#gallery" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_gallery">Galerie</a>
                 <a href="#experience" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_experience">Erfahrung</a>
                 <a href="#education" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_education">Qualifikation</a>
                 <a href="#contact" onclick="closeMobileMenu()" class="py-3 hover:text-coral-600 transition-colors" data-i18n="nav_contact">Kontakt</a>
@@ -638,6 +687,368 @@
                     <p class="text-stone-700 text-sm sm:text-base leading-relaxed" data-i18n="card4_desc">
                         Langjährige Führungserfahrung als Sushi Headchef und Sous Chef. Einarbeitung neuer Teammitglieder, souveräne Postenführung und kompromisslose Einhaltung aller HACCP-Hygienerichtlinien.
                     </p>
+                </div>
+            </div>
+        </section>
+
+<!-- 2.5 GALLERY: MÓN ĂN & VIDEO (portfolio món ăn tự tay chế biến) -->
+        <section id="gallery" class="py-12 sm:py-16 border-t border-stone-200/70">
+            <div class="max-w-2xl mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-coral-600" data-i18n="sec_gal_tag">Meine Kreationen</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1.5" data-i18n="sec_gal_title">
+                    Gerichte, die ich selbst erschaffen habe
+                </h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base" data-i18n="sec_gal_sub">
+                    Eine Auswahl an Sushi, Sashimi und japanischen Gerichten, die ich selbst zubereitet habe – von der Inspiration der japanischen Küche bis zur Anpassung an europäische Geschmäcker, saisonale Produkte und die Wünsche unterschiedlicher Gästegruppen und Regionen.
+                </p>
+            </div>
+
+            <!-- Chuyển đổi Ảnh / Video -->
+            <div class="inline-flex bg-stone-200/80 p-1 rounded-xl gap-0.5 text-xs sm:text-sm font-bold mb-8 no-print" role="tablist" aria-label="Gallery">
+                <button id="gal-tab-photos" type="button" role="tab" aria-selected="true" aria-controls="gallery-photos"
+                        class="px-3.5 sm:px-5 py-2 rounded-lg transition-all bg-white text-stone-900 shadow-sm flex items-center gap-2"
+                        onclick="switchGalleryTab('photos')">
+                    <i data-lucide="images" class="w-4 h-4"></i>
+                    <span data-i18n="gal_tab_photos">Fotos</span>
+                    <span class="text-stone-400 font-semibold">27</span>
+                </button>
+                <button id="gal-tab-videos" type="button" role="tab" aria-selected="false" aria-controls="gallery-videos"
+                        class="px-3.5 sm:px-5 py-2 rounded-lg transition-all text-stone-600 hover:text-stone-900 flex items-center gap-2"
+                        onclick="switchGalleryTab('videos')">
+                    <i data-lucide="video" class="w-4 h-4"></i>
+                    <span data-i18n="gal_tab_videos">Videos</span>
+                    <span class="text-stone-400 font-semibold">4</span>
+                </button>
+            </div>
+
+            <!-- ===== ẢNH ===== -->
+            <div id="gallery-photos" role="tabpanel" aria-labelledby="gal-tab-photos">
+                <div class="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4">
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="0"
+                            data-src="uploads/hinhanh/anh1.webp"
+                            aria-label="Ảnh 1">
+                        <img src="uploads/hinhanh/anh1.webp" alt="Món ăn 1" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">1</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="1"
+                            data-src="uploads/hinhanh/anh2.webp"
+                            aria-label="Ảnh 2">
+                        <img src="uploads/hinhanh/anh2.webp" alt="Món ăn 2" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">2</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="2"
+                            data-src="uploads/hinhanh/anh3.webp"
+                            aria-label="Ảnh 3">
+                        <img src="uploads/hinhanh/anh3.webp" alt="Món ăn 3" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">3</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="3"
+                            data-src="uploads/hinhanh/anh4.webp"
+                            aria-label="Ảnh 4">
+                        <img src="uploads/hinhanh/anh4.webp" alt="Món ăn 4" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">4</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="4"
+                            data-src="uploads/hinhanh/anh5.webp"
+                            aria-label="Ảnh 5">
+                        <img src="uploads/hinhanh/anh5.webp" alt="Món ăn 5" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">5</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="5"
+                            data-src="uploads/hinhanh/anh6.webp"
+                            aria-label="Ảnh 6">
+                        <img src="uploads/hinhanh/anh6.webp" alt="Món ăn 6" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">6</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="6"
+                            data-src="uploads/hinhanh/anh7.webp"
+                            aria-label="Ảnh 7">
+                        <img src="uploads/hinhanh/anh7.webp" alt="Món ăn 7" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">7</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="7"
+                            data-src="uploads/hinhanh/anh8.webp"
+                            aria-label="Ảnh 8">
+                        <img src="uploads/hinhanh/anh8.webp" alt="Món ăn 8" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">8</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="8"
+                            data-src="uploads/hinhanh/anh9.webp"
+                            aria-label="Ảnh 9">
+                        <img src="uploads/hinhanh/anh9.webp" alt="Món ăn 9" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">9</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="9"
+                            data-src="uploads/hinhanh/anh10.webp"
+                            aria-label="Ảnh 10">
+                        <img src="uploads/hinhanh/anh10.webp" alt="Món ăn 10" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">10</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="10"
+                            data-src="uploads/hinhanh/anh11.webp"
+                            aria-label="Ảnh 11">
+                        <img src="uploads/hinhanh/anh11.webp" alt="Món ăn 11" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">11</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="11"
+                            data-src="uploads/hinhanh/anh12.webp"
+                            aria-label="Ảnh 12">
+                        <img src="uploads/hinhanh/anh12.webp" alt="Món ăn 12" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">12</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="12"
+                            data-src="uploads/hinhanh/anh13.webp"
+                            aria-label="Ảnh 13">
+                        <img src="uploads/hinhanh/anh13.webp" alt="Món ăn 13" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">13</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="13"
+                            data-src="uploads/hinhanh/anh14.webp"
+                            aria-label="Ảnh 14">
+                        <img src="uploads/hinhanh/anh14.webp" alt="Món ăn 14" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">14</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="14"
+                            data-src="uploads/hinhanh/anh15.webp"
+                            aria-label="Ảnh 15">
+                        <img src="uploads/hinhanh/anh15.webp" alt="Món ăn 15" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">15</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="15"
+                            data-src="uploads/hinhanh/anh16.webp"
+                            aria-label="Ảnh 16">
+                        <img src="uploads/hinhanh/anh16.webp" alt="Món ăn 16" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">16</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="16"
+                            data-src="uploads/hinhanh/anh17.webp"
+                            aria-label="Ảnh 17">
+                        <img src="uploads/hinhanh/anh17.webp" alt="Món ăn 17" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">17</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="17"
+                            data-src="uploads/hinhanh/anh18.webp"
+                            aria-label="Ảnh 18">
+                        <img src="uploads/hinhanh/anh18.webp" alt="Món ăn 18" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">18</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="18"
+                            data-src="uploads/hinhanh/anh19.webp"
+                            aria-label="Ảnh 19">
+                        <img src="uploads/hinhanh/anh19.webp" alt="Món ăn 19" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">19</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="19"
+                            data-src="uploads/hinhanh/anh20.webp"
+                            aria-label="Ảnh 20">
+                        <img src="uploads/hinhanh/anh20.webp" alt="Món ăn 20" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">20</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="20"
+                            data-src="uploads/hinhanh/anh21.webp"
+                            aria-label="Ảnh 21">
+                        <img src="uploads/hinhanh/anh21.webp" alt="Món ăn 21" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">21</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="21"
+                            data-src="uploads/hinhanh/anh22.webp"
+                            aria-label="Ảnh 22">
+                        <img src="uploads/hinhanh/anh22.webp" alt="Món ăn 22" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">22</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="22"
+                            data-src="uploads/hinhanh/anh23.webp"
+                            aria-label="Ảnh 23">
+                        <img src="uploads/hinhanh/anh23.webp" alt="Món ăn 23" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">23</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="23"
+                            data-src="uploads/hinhanh/anh24.webp"
+                            aria-label="Ảnh 24">
+                        <img src="uploads/hinhanh/anh24.webp" alt="Món ăn 24" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">24</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="24"
+                            data-src="uploads/hinhanh/anh25.webp"
+                            aria-label="Ảnh 25">
+                        <img src="uploads/hinhanh/anh25.webp" alt="Món ăn 25" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">25</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="25"
+                            data-src="uploads/hinhanh/anh26.webp"
+                            aria-label="Ảnh 26">
+                        <img src="uploads/hinhanh/anh26.webp" alt="Món ăn 26" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">26</span>
+                    </button>
+                    <button type="button" class="group relative block w-full mb-3 sm:mb-4 overflow-hidden rounded-2xl bg-stone-200 ring-1 ring-stone-200/70 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+                            data-gallery-img="26"
+                            data-src="uploads/hinhanh/anh27.webp"
+                            aria-label="Ảnh 27">
+                        <img src="uploads/hinhanh/anh27.webp" alt="Món ăn 27" loading="lazy" decoding="async"
+                             class="w-full h-auto transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/10 transition-colors duration-300"></span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-stone-900/70 backdrop-blur-sm text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">27</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== VIDEO ===== -->
+            <div id="gallery-videos" role="tabpanel" aria-labelledby="gal-tab-videos" class="hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <div class="group relative rounded-3xl overflow-hidden bg-stone-900 shadow-sm ring-1 ring-stone-200/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                         data-gallery-video="uploads/video/video1.mp4"
+                         data-poster="uploads/thumbs/video1.webp"
+                         role="button" tabindex="0" aria-label="Video 1">
+                        <img src="uploads/thumbs/video1.webp" alt="Video 1" loading="lazy" decoding="async" class="w-full aspect-[9/16] object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/10 to-transparent"></span>
+                        <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/95 text-coral-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 sm:w-7 sm:h-7 ml-0.5"></i>
+                            </span>
+                        </span>
+                        <span class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-center justify-between gap-3">
+                            <span class="font-heading font-bold text-white text-base sm:text-lg">Video 1</span>
+                            <span class="text-white/85 text-xs font-medium flex items-center gap-1.5">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                <span>Xem</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="group relative rounded-3xl overflow-hidden bg-stone-900 shadow-sm ring-1 ring-stone-200/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                         data-gallery-video="uploads/video/video2.mp4"
+                         data-poster="uploads/thumbs/video2.webp"
+                         role="button" tabindex="0" aria-label="Video 2">
+                        <img src="uploads/thumbs/video2.webp" alt="Video 2" loading="lazy" decoding="async" class="w-full aspect-[9/16] object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/10 to-transparent"></span>
+                        <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/95 text-coral-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 sm:w-7 sm:h-7 ml-0.5"></i>
+                            </span>
+                        </span>
+                        <span class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-center justify-between gap-3">
+                            <span class="font-heading font-bold text-white text-base sm:text-lg">Video 2</span>
+                            <span class="text-white/85 text-xs font-medium flex items-center gap-1.5">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                <span>Xem</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="group relative rounded-3xl overflow-hidden bg-stone-900 shadow-sm ring-1 ring-stone-200/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                         data-gallery-video="uploads/video/video3.mp4"
+                         data-poster="uploads/thumbs/video3.webp"
+                         role="button" tabindex="0" aria-label="Video 3">
+                        <img src="uploads/thumbs/video3.webp" alt="Video 3" loading="lazy" decoding="async" class="w-full aspect-[9/16] object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/10 to-transparent"></span>
+                        <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/95 text-coral-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 sm:w-7 sm:h-7 ml-0.5"></i>
+                            </span>
+                        </span>
+                        <span class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-center justify-between gap-3">
+                            <span class="font-heading font-bold text-white text-base sm:text-lg">Video 3</span>
+                            <span class="text-white/85 text-xs font-medium flex items-center gap-1.5">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                <span>Xem</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="group relative rounded-3xl overflow-hidden bg-stone-900 shadow-sm ring-1 ring-stone-200/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                         data-gallery-video="uploads/video/video4.mp4"
+                         data-poster="uploads/thumbs/video4.webp"
+                         role="button" tabindex="0" aria-label="Video 4">
+                        <img src="uploads/thumbs/video4.webp" alt="Video 4" loading="lazy" decoding="async" class="w-full aspect-[9/16] object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/10 to-transparent"></span>
+                        <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/95 text-coral-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 sm:w-7 sm:h-7 ml-0.5"></i>
+                            </span>
+                        </span>
+                        <span class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-center justify-between gap-3">
+                            <span class="font-heading font-bold text-white text-base sm:text-lg">Video 4</span>
+                            <span class="text-white/85 text-xs font-medium flex items-center gap-1.5">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                <span>Xem</span>
+                            </span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1047,10 +1458,10 @@
         //  Dùng Image() để thử từng đường dẫn, không cần server API.
         // ================================================================
         const AVATAR_CANDIDATES = [
+            'uploads/avatar.webp',
             'uploads/avatar.png',
             'uploads/avatar.jpg',
             'uploads/avatar.jpeg',
-            'uploads/avatar.webp',
             'uploads/avatar.svg',
             'uploads/avatar.gif'
         ];
@@ -1099,6 +1510,12 @@
         const translations = {
             de: {
                 nav_expertise: "Kompetenzen",
+                nav_gallery: "Galerie",
+                sec_gal_tag: "Meine Kreationen",
+                sec_gal_title: "Gerichte, die ich selbst erschaffen habe",
+                sec_gal_sub: "Eine Auswahl an Sushi, Sashimi und japanischen Gerichten, die ich selbst zubereitet habe – von der Inspiration der japanischen Küche bis zur Anpassung an europäische Geschmäcker, saisonale Produkte und die Wünsche unterschiedlicher Gästegruppen und Regionen.",
+                gal_tab_photos: "Fotos",
+                gal_tab_videos: "Videos",
                 nav_experience: "Erfahrung",
                 nav_education: "Qualifikation",
                 nav_contact: "Kontakt",
@@ -1190,6 +1607,12 @@
             },
             en: {
                 nav_expertise: "Expertise",
+                nav_gallery: "Gallery",
+                sec_gal_tag: "My Creations",
+                sec_gal_title: "Dishes I have created myself",
+                sec_gal_sub: "A selection of Sushi, Sashimi and Japanese dishes that I prepared myself – from inspiration drawn from Japanese cuisine to adapting them to European tastes, seasonal produce and the preferences of different guest groups and regions.",
+                gal_tab_photos: "Photos",
+                gal_tab_videos: "Videos",
                 nav_experience: "Experience",
                 nav_education: "Qualification",
                 nav_contact: "Contact",
@@ -1281,6 +1704,12 @@
             },
             zh: {
                 nav_expertise: "核心优势",
+                nav_gallery: "作品集",
+                sec_gal_tag: "我的创作",
+                sec_gal_title: "我亲手制作的料理",
+                sec_gal_sub: "以下为本人亲手制作的寿司、刺身及日式料理作品选集——从日本料理的灵感出发，融合欧洲口味、时令食材，并针对不同客群与地区需求进行调整。",
+                gal_tab_photos: "图片",
+                gal_tab_videos: "视频",
                 nav_experience: "工作经历",
                 nav_education: "资质学历",
                 nav_contact: "联系方式",
@@ -1372,6 +1801,12 @@
             },
             vi: {
                 nav_expertise: "Thế mạnh",
+                nav_gallery: "Hình ảnh & Video",
+                sec_gal_tag: "Sáng tạo của tôi",
+                sec_gal_title: "Những món ăn tôi tự tay chế biến",
+                sec_gal_sub: "Bộ sưu tập các món Sushi, Sashimi và món Nhật do chính tôi chế biến – từ cảm hứng của ẩm thực Nhật Bản, điều chỉnh theo khẩu vị châu Âu, nguyên liệu theo mùa, phù hợp với từng nhóm khách hàng và từng khu vực.",
+                gal_tab_photos: "Ảnh",
+                gal_tab_videos: "Video",
                 nav_experience: "Kinh nghiệm",
                 nav_education: "Bằng cấp",
                 nav_contact: "Liên hệ",
@@ -1563,6 +1998,184 @@
         window.addEventListener('resize', () => {
             if (window.innerWidth >= 768) closeMobileMenu();
         });
+
+        // ================================================================
+        // GALLERY: chuyển tab Ảnh / Video
+        // ================================================================
+        function switchGalleryTab(tab) {
+            const isPhotos = tab === 'photos';
+            const photosPanel = document.getElementById('gallery-photos');
+            const videosPanel = document.getElementById('gallery-videos');
+            const btnPhotos = document.getElementById('gal-tab-photos');
+            const btnVideos = document.getElementById('gal-tab-videos');
+
+            if (!photosPanel || !videosPanel) return;
+
+            photosPanel.classList.toggle('hidden', !isPhotos);
+            videosPanel.classList.toggle('hidden', isPhotos);
+
+            const activeClass = "px-3.5 sm:px-5 py-2 rounded-lg transition-all bg-white text-stone-900 shadow-sm flex items-center gap-2";
+            const inactiveClass = "px-3.5 sm:px-5 py-2 rounded-lg transition-all text-stone-600 hover:text-stone-900 flex items-center gap-2";
+
+            btnPhotos.className = isPhotos ? activeClass : inactiveClass;
+            btnVideos.className = isPhotos ? inactiveClass : activeClass;
+            btnPhotos.setAttribute('aria-selected', String(isPhotos));
+            btnVideos.setAttribute('aria-selected', String(!isPhotos));
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // ================================================================
+        // LIGHTBOX: xem ảnh & video toàn màn hình
+        // ================================================================
+        const lightbox = {
+            el: null,
+            items: [],
+            index: 0,
+            isOpen: false
+        };
+
+        function initLightbox() {
+            lightbox.el = document.getElementById('lightbox');
+            if (!lightbox.el) return;
+
+            document.getElementById('lb-close').addEventListener('click', closeLightbox);
+            document.getElementById('lb-prev').addEventListener('click', () => stepLightbox(-1));
+            document.getElementById('lb-next').addEventListener('click', () => stepLightbox(1));
+
+            lightbox.el.addEventListener('click', (e) => {
+                if (e.target === lightbox.el) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.isOpen) return;
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowLeft') stepLightbox(-1);
+                else if (e.key === 'ArrowRight') stepLightbox(1);
+            });
+
+            document.querySelectorAll('[data-gallery-img]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const all = Array.from(document.querySelectorAll('[data-gallery-img]'));
+                    openLightbox('image', all.indexOf(el));
+                });
+            });
+
+            document.querySelectorAll('[data-gallery-video]').forEach(el => {
+                const open = () => {
+                    const all = Array.from(document.querySelectorAll('[data-gallery-video]'));
+                    openLightbox('video', all.indexOf(el));
+                };
+                el.addEventListener('click', open);
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+                });
+            });
+        }
+
+        function buildLightboxItems(type) {
+            if (type === 'image') {
+                return Array.from(document.querySelectorAll('[data-gallery-img]')).map(el => ({
+                    type: 'image',
+                    src: el.dataset.src
+                }));
+            }
+            return Array.from(document.querySelectorAll('[data-gallery-video]')).map(el => ({
+                type: 'video',
+                src: el.dataset.galleryVideo,
+                poster: el.dataset.poster
+            }));
+        }
+
+        function openLightbox(type, index) {
+            lightbox.items = buildLightboxItems(type);
+            lightbox.index = index;
+            lightbox.isOpen = true;
+            lightbox.el.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            renderLightbox();
+        }
+
+        function closeLightbox() {
+            if (!lightbox.el) return;
+            lightbox.isOpen = false;
+            lightbox.el.classList.remove('is-open');
+            document.body.style.overflow = '';
+            const v = document.getElementById('lb-video');
+            if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+        }
+
+        function stepLightbox(delta) {
+            if (!lightbox.items.length) return;
+            lightbox.index = (lightbox.index + delta + lightbox.items.length) % lightbox.items.length;
+            renderLightbox();
+        }
+
+        function renderLightbox() {
+            const item = lightbox.items[lightbox.index];
+            if (!item) return;
+
+            const imgEl = document.getElementById('lb-image');
+            const videoEl = document.getElementById('lb-video');
+            const counter = document.getElementById('lb-counter');
+            const title = document.getElementById('lb-title');
+
+            if (item.type === 'image') {
+                videoEl.classList.add('hidden');
+                imgEl.classList.remove('hidden');
+                imgEl.src = item.src;
+                imgEl.alt = 'Mon an ' + (lightbox.index + 1);
+            } else {
+                imgEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                videoEl.poster = item.poster || '';
+                videoEl.src = item.src;
+                videoEl.controls = true;
+                const p = videoEl.play();
+                if (p && p.catch) p.catch(() => {});
+            }
+
+            const isVideo = item.type === 'video';
+            title.textContent = isVideo
+                ? 'Video ' + (lightbox.index + 1)
+                : 'Mon an ' + (lightbox.index + 1) + ' / ' + lightbox.items.length;
+            counter.textContent = (lightbox.index + 1) + ' / ' + lightbox.items.length;
+        }
+
+        document.addEventListener('DOMContentLoaded', initLightbox);
     </script>
+    <!-- ================================================================
+         LIGHTBOX: xem anh & video toan man hinh
+         ================================================================ -->
+    <div id="lightbox" class="lightbox-backdrop fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 no-print"
+         role="dialog" aria-modal="true" aria-label="Xem truoc">
+        <button id="lb-close" type="button"
+                class="lightbox-btn absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full flex items-center justify-center z-10"
+                aria-label="Dong">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <button id="lb-prev" type="button"
+                class="lightbox-btn absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-10"
+                aria-label="Truoc">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <button id="lb-next" type="button"
+                class="lightbox-btn absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center z-10"
+                aria-label="Sau">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <div class="lightbox-panel flex flex-col items-center gap-3 sm:gap-4 w-full max-w-4xl">
+            <img id="lb-image" src="" alt="" class="hidden max-h-[70vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <video id="lb-video" class="hidden max-h-[76vh] w-auto max-w-full rounded-2xl shadow-2xl bg-black" playsinline controls preload="metadata"></video>
+
+            <div class="flex items-center gap-3 text-white/90">
+                <span id="lb-title" class="font-heading font-bold text-sm sm:text-base"></span>
+                <span id="lb-counter" class="text-xs sm:text-sm text-white/50 font-medium"></span>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
