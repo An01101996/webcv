@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Chặn các trang quản trị / không cần index
+Disallow: /cai-dat.html
+Disallow: /tools/
+
+Sitemap: https://huongliensushi.info/sitemap.xml

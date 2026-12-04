@@ -1,0 +1,26 @@
+{
+  "name": "Đào Thị Hương Liên — Online-CV & Portfolio",
+  "short_name": "Hương Liên CV",
+  "description": "Online-CV und Portfolio von Đào Thị Hương Liên, Sushi-Meisterin & Chef de Partie in Potsdam.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/avatar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

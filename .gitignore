@@ -13,6 +13,10 @@ uploads/*.jpeg
 uploads/*.webp
 # Ngoại lệ: ảnh đại diện chính thức của bản deploy tĩnh (được commit lên repo)
 !uploads/avatar.webp
+# Ngoại lệ: ảnh chia sẻ mạng xã hội (Open Graph / Twitter Card) phải deploy lên repo
+!uploads/og-image.jpg
+!uploads/og-image.png
+!uploads/og-image.webp
 
 # ===== THƯ MỤC ẢNH/VIDEO MÓN ĂN (được commit lên GitHub Pages) =====
 # uploads/hinhanh/   -> anh1.webp ... anh27.webp
