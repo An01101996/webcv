@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài đặt — Đào Thị Hương Liên</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/avatar.svg">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Tailwind + Fonts + Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        warmGray: '#F3F1ED',
+                        coral: { 50: '#FFF5F2', 100: '#FFE8E0', 500: '#F26440', 600: '#D94E2B' },
+                        amberSoft: { 50: '#FFFBEB', 100: '#FEF3C7', 600: '#D97706' },
+                        sageSoft: { 50: '#F2F7F4', 100: '#E1EDE6', 700: '#2E6F4E' },
+                        skySoft: { 50: '#F0F7FF', 100: '#E0EFFE', 700: '#1D5FA7' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body { max-width: 100%; overflow-x: hidden; }
+
+        /* Hiệu ứng khi kéo thả ảnh */
+        .drop-active {
+            border-color: #F26440 !important;
+            background-color: #FFF5F2 !important;
+        }
+
+        /* Ẩn input file */
+        input[type="file"] { display: none; }
+
+        /* Vùng bấm tối thiểu 44px trên mobile */
+        @media (max-width: 767px) {
+            .btn-touch { min-height: 44px; }
+        }
+    </style>
+</head>
+
+<body class="bg-cream text-stone-800 antialiased selection:bg-coral-100 selection:text-coral-600 min-h-screen">
+
+    <!-- ================= TOAST ================= -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:right-6 sm:translate-x-0 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-message">Thành công!</span>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-stone-900 flex items-center gap-2 shrink-0">
+                <img id="header-avatar" src="/avatar.svg" alt="Logo" class="w-8 h-8 rounded-xl object-cover shrink-0 shadow-sm ring-1 ring-stone-200/70" width="32" height="32">
+                <span>Cài đặt</span>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="/" class="hidden sm:inline-flex items-center gap-2 bg-white border border-stone-200 text-stone-700 hover:text-coral-600 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors btn-touch">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Về trang chủ</span>
+                </a>
+                <a href="/" class="sm:hidden inline-flex items-center justify-center bg-white border border-stone-200 text-stone-700 rounded-xl w-11 h-11 btn-touch" aria-label="Về trang chủ">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </a>
+                <button id="btn-logout" onclick="doLogout()" class="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all btn-touch">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Đăng xuất</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+        <!-- ================= MÀN HÌNH ĐĂNG NHẬP ================= -->
+        <section id="login-view" class="hidden">
+            <div class="max-w-md mx-auto">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-coral-50 text-coral-600 mb-4 ring-1 ring-coral-100">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900">Đăng nhập</h1>
+                    <p class="text-stone-500 text-sm mt-2">Nhập mật khẩu để truy cập trang cài đặt</p>
+                </div>
+
+                <div class="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <form id="login-form" onsubmit="return doLogin(event)">
+                        <label for="password" class="block text-sm font-semibold text-stone-700 mb-2">Mật khẩu</label>
+                        <div class="relative">
+                            <i data-lucide="key-round" class="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="password" id="password" name="password" autocomplete="current-password" required
+                                   placeholder="Nhập mật khẩu"
+                                   class="w-full pl-11 pr-11 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-coral-500/40 focus:border-coral-500 transition-all">
+                            <button type="button" onclick="togglePassword()" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-stone-400 hover:text-stone-700 transition-colors" aria-label="Hiện/ẩn mật khẩu">
+                                <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <p id="login-error" class="hidden mt-3 text-sm text-red-600 flex items-center gap-2">
+                            <i data-lucide="circle-alert" class="w-4 h-4 shrink-0"></i>
+                            <span id="login-error-text"></span>
+                        </p>
+
+                        <button type="submit" id="login-btn"
+                                class="w-full mt-5 bg-coral-500 hover:bg-coral-600 text-white font-semibold py-3.5 rounded-2xl shadow-md shadow-coral-500/20 transition-all flex items-center justify-center gap-2 btn-touch">
+                            <span id="login-btn-text">Đăng nhập</span>
+                        </button>
+                    </form>
+                </div>
+
+                <p class="text-center text-xs text-stone-400 mt-6 flex items-center justify-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    Mật khẩu được lưu trong file <code class="px-1 py-0.5 bg-stone-100 rounded">.env</code>
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= MÀN HÌNH CÀI ĐẶT ================= -->
+        <section id="settings-view" class="hidden">
+
+            <div class="mb-8">
+                <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900">Cài đặt</h1>
+                <p class="text-stone-500 text-sm mt-1.5">Quản lý ảnh đại diện hiển thị trên trang hồ sơ</p>
+            </div>
+
+            <!-- ---------- ẢNH ĐẠI DIỆN ---------- -->
+            <div class="bg-white border border-stone-200/80 rounded-3xl shadow-sm overflow-hidden mb-6">
+                <div class="px-6 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-stone-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="image" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-stone-900">Ảnh đại diện</h2>
+                        <p class="text-xs text-stone-500 mt-0.5">Dùng cho logo, favicon và ảnh chân dung trên trang chủ</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+
+                    <!-- Vùng kéo thả -->
+                    <div id="drop-zone" class="border-2 border-dashed border-stone-200 rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer hover:border-coral-300 hover:bg-coral-50/30"
+                         onclick="document.getElementById('avatar-input').click()"
+                         ondragover="event.preventDefault(); this.classList.add('drop-active')"
+                         ondragleave="this.classList.remove('drop-active')"
+                         ondrop="handleDrop(event)">
+
+                        <!-- Xem trước -->
+                        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+                            <div class="shrink-0">
+                                <div class="relative inline-block">
+                                    <img id="preview-img" src="/avatar.svg" alt="Xem trước ảnh đại diện"
+                                         class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover shadow-md ring-1 ring-stone-200">
+                                    <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl bg-coral-500 text-white flex items-center justify-center shadow-lg ring-4 ring-white">
+                                        <i data-lucide="camera" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-stone-400 mt-4">Ảnh đại diện hiện tại</p>
+                            </div>
+
+                            <div class="flex-1 text-left w-full">
+                                <h3 class="font-heading font-bold text-stone-900 text-lg">Tải ảnh mới lên</h3>
+                                <p class="text-sm text-stone-500 mt-1.5 leading-relaxed">
+                                    Kéo thả ảnh vào đây hoặc bấm để chọn từ máy tính.
+                                    <br>Định dạng: PNG, JPG, WEBP, GIF, SVG — tối đa 10&nbsp;MB.
+                                </p>
+
+                                <div class="flex flex-wrap gap-2.5 mt-5">
+                                    <button type="button" onclick="event.stopPropagation(); document.getElementById('avatar-input').click()"
+                                            class="inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all btn-touch">
+                                        <i data-lucide="upload" class="w-4 h-4"></i>
+                                        <span>Chọn ảnh</span>
+                                    </button>
+                                    <button type="button" id="btn-reset" onclick="event.stopPropagation(); resetAvatar()"
+                                            class="inline-flex items-center gap-2 bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all btn-touch">
+                                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                        <span>Dùng ảnh mặc định</span>
+                                    </button>
+                                </div>
+
+                                <input type="file" id="avatar-input" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" onchange="handleFileSelect(this)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh tiến trình -->
+                    <div id="progress-wrap" class="hidden mt-5">
+                        <div class="flex items-center justify-between text-xs font-medium text-stone-500 mb-2">
+                            <span id="progress-label">Đang tải lên...</span>
+                            <span id="progress-pct">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="bg-coral-500 h-full rounded-full transition-all duration-300" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <p id="upload-note" class="hidden mt-4 text-xs text-stone-400 flex items-start gap-1.5 leading-relaxed">
+                        <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                        <span>Ảnh được lưu vào thư mục <code class="px-1 py-0.5 bg-stone-100 rounded">uploads/</code> của dự án.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- ---------- THÔNG TIN ĐĂNG NHẬP ---------- -->
+            <div class="bg-white border border-stone-200/80 rounded-3xl shadow-sm overflow-hidden mb-6">
+                <div class="px-6 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-stone-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sageSoft-50 text-sageSoft-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-stone-900">Bảo mật</h2>
+                        <p class="text-xs text-stone-500 mt-0.5">Trạng thái phiên đăng nhập hiện tại</p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center justify-between gap-4 flex-wrap">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                            <span class="text-sm text-stone-700 font-medium">Đã đăng nhập</span>
+                        </div>
+                        <span class="text-xs text-stone-400">Phiên tự hết hạn sau 8 giờ</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 flex-wrap pt-4 border-t border-stone-100">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="file-key" class="w-4 h-4 text-stone-400 shrink-0"></i>
+                            <span class="text-sm text-stone-700">Mật khẩu lưu trong <code class="px-1.5 py-0.5 bg-stone-100 rounded text-xs">.env</code></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-xs text-sageSoft-700 bg-sageSoft-50 px-2.5 py-1 rounded-full font-semibold">
+                            <i data-lucide="lock" class="w-3 h-3"></i>
+                            Không chia sẻ
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------- XEM TRƯỚC ---------- -->
+            <div class="bg-white border border-stone-200/80 rounded-3xl shadow-sm overflow-hidden">
+                <div class="px-6 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-stone-100 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-skySoft-50 text-skySoft-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="monitor" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-stone-900">Xem trước</h2>
+                        <p class="text-xs text-stone-500 mt-0.5">Ảnh sẽ hiển thị như sau trên trang chủ</p>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 grid grid-cols-2 sm:grid-cols-4 gap-5">
+                    <div class="text-center">
+                        <img id="pv-header" src="/avatar.svg" alt="" class="w-9 h-9 rounded-xl object-cover shadow-sm mx-auto ring-1 ring-stone-200">
+                        <p class="text-[11px] text-stone-500 mt-2.5">Logo header</p>
+                    </div>
+                    <div class="text-center">
+                        <img id="pv-hero" src="/avatar.svg" alt="" class="w-full aspect-[4/5] rounded-2xl object-cover shadow-sm mx-auto max-w-[7rem]">
+                        <p class="text-[11px] text-stone-500 mt-2.5">Ảnh chân dung</p>
+                    </div>
+                    <div class="text-center">
+                        <img id="pv-favicon" src="/avatar.svg" alt="" class="w-9 h-9 rounded-lg object-cover shadow-sm mx-auto ring-1 ring-stone-200">
+                        <p class="text-[11px] text-stone-500 mt-2.5">Favicon</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-9 h-9 rounded-lg bg-stone-100 shadow-sm mx-auto flex items-center justify-center overflow-hidden">
+                            <img id="pv-favicon-small" src="/avatar.svg" alt="" class="w-6 h-6 object-cover">
+                        </div>
+                        <p class="text-[11px] text-stone-500 mt-2.5">Tab trình duyệt</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Khởi tạo icons
+        lucide.createIcons();
+
+        let currentAvatar = '/avatar.svg';
+
+        // ------------------------------------------------------------------
+        // HIỂN THỊ THÔNG BÁO
+        // ------------------------------------------------------------------
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('svg, i');
+            toast.querySelector('#toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.querySelector('i[data-lucide]')?.setAttribute('data-lucide', isError ? 'circle-alert' : 'check-circle-2');
+            const svgIcon = toast.querySelector('svg');
+            if (svgIcon) svgIcon.setAttribute('data-lucide', isError ? 'circle-alert' : 'check-circle-2');
+            if (window.lucide) window.lucide.createIcons();
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // ------------------------------------------------------------------
+        // ĐĂNG NHẬP / ĐĂNG XUẤT
+        // ------------------------------------------------------------------
+        async function doLogin(event) {
+            event.preventDefault();
+
+            const input = document.getElementById('password');
+            const btn = document.getElementById('login-btn');
+            const btnText = document.getElementById('login-btn-text');
+            const errBox = document.getElementById('login-error');
+            const errText = document.getElementById('login-error-text');
+            const password = input.value.trim();
+
+            if (!password) {
+                errBox.classList.remove('hidden');
+                errText.textContent = 'Vui lòng nhập mật khẩu';
+                input.focus();
+                return false;
+            }
+
+            // Ẩn lỗi cũ
+            errBox.classList.add('hidden');
+            btn.disabled = true;
+            btnText.textContent = 'Đang kiểm tra...';
+
+            try {
+                const res = await fetch('/cai-dat/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.ok) {
+                    showToast('Đăng nhập thành công!');
+                    input.value = '';
+                    setTimeout(initSettings, 350);
+                } else {
+                    errBox.classList.remove('hidden');
+                    errText.textContent = data.error || 'Đăng nhập thất bại';
+                    input.select();
+                }
+            } catch (e) {
+                errBox.classList.remove('hidden');
+                errText.textContent = 'Không kết nối được máy chủ';
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'Đăng nhập';
+            }
+            return false;
+        }
+
+        async function doLogout() {
+            try {
+                await fetch('/cai-dat/api/logout', { method: 'POST' });
+            } catch (e) { /* bỏ qua */ }
+            document.getElementById('settings-view').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('password').value = '';
+            showToast('Đã đăng xuất');
+        }
+
+        // Hiện / ẩn mật khẩu
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            const icon = document.getElementById('eye-icon');
+            const attr = isHidden ? 'eye-off' : 'eye';
+            if (icon.tagName.toLowerCase() === 'i') {
+                icon.setAttribute('data-lucide', attr);
+            } else {
+                icon.setAttribute('data-lucide', attr);
+            }
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // ------------------------------------------------------------------
+        // KHỞI TẠO TRANG CÀI ĐẶT
+        // ------------------------------------------------------------------
+        async function initSettings() {
+            try {
+                const res = await fetch('/cai-dat/api/status');
+                const data = await res.json();
+
+                if (data.authenticated) {
+                    document.getElementById('login-view').classList.add('hidden');
+                    document.getElementById('settings-view').classList.remove('hidden');
+                    currentAvatar = data.avatarUrl || '/avatar.svg';
+                    applyAvatarToPreviews(currentAvatar);
+                    document.getElementById('upload-note').classList.remove('hidden');
+                    document.getElementById('btn-reset').style.display = data.hasCustomAvatar ? '' : 'none';
+                } else {
+                    document.getElementById('settings-view').classList.add('hidden');
+                    document.getElementById('login-view').classList.remove('hidden');
+                }
+            } catch (e) {
+                // Không có server API (bản deploy tĩnh trên GitHub Pages)
+                showStaticNotice();
+            }
+        }
+
+        // Hiển thị thông báo khi chạy trên bản tĩnh (không có backend upload)
+        function showStaticNotice() {
+            document.getElementById('settings-view').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+            const errBox = document.getElementById('login-error');
+            const errText = document.getElementById('login-error-text');
+            errBox.classList.remove('hidden');
+            errText.innerHTML = 'Trang này chỉ hoạt động trên bản chạy cục bộ / máy chủ Node. ' +
+                'Trên bản GitHub Pages, ảnh đại diện được cập nhật bằng cách thay file <code>uploads/avatar.png</code> rồi commit.';
+            document.getElementById('password').disabled = true;
+            document.getElementById('login-btn').disabled = true;
+            document.getElementById('login-btn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        function applyAvatarToPreviews(url) {
+            ['preview-img', 'pv-header', 'pv-hero', 'pv-favicon', 'pv-favicon-small', 'header-avatar'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.src = url;
+            });
+        }
+
+        // ------------------------------------------------------------------
+        // UPLOAD ẢNH ĐẠI DIỆN
+        // ------------------------------------------------------------------
+
+        // Chọn ảnh từ file picker
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                uploadAvatar(input.files[0]);
+            }
+            input.value = ''; // cho phép chọn lại cùng file
+        }
+
+        // Kéo thả ảnh
+        function handleDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('drop-zone').classList.remove('drop-active');
+            const file = event.dataTransfer.files && event.dataTransfer.files[0];
+            if (file) uploadAvatar(file);
+        }
+
+        // Đọc file thành Data URL rồi gửi lên server
+        function uploadAvatar(file) {
+            // Kiểm tra định dạng
+            const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml'];
+            if (!allowed.includes(file.type)) {
+                showToast('Định dạng ảnh không được hỗ trợ', true);
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('Ảnh vượt quá 10 MB', true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                sendAvatar(e.target.result, file.name);
+            };
+            reader.onerror = function () {
+                showToast('Không đọc được tệp ảnh', true);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function sendAvatar(dataUrl, fileName) {
+            const wrap = document.getElementById('progress-wrap');
+            const bar = document.getElementById('progress-bar');
+            const pct = document.getElementById('progress-pct');
+            const label = document.getElementById('progress-label');
+
+            wrap.classList.remove('hidden');
+            label.textContent = 'Đang tải lên ' + (fileName || '');
+            bar.style.width = '30%';
+            pct.textContent = '30%';
+
+            try {
+                const res = await fetch('/cai-dat/api/avatar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ dataUrl })
+                });
+                const data = await res.json();
+
+                bar.style.width = '100%';
+                pct.textContent = '100%';
+
+                if (res.ok && data.ok) {
+                    currentAvatar = data.avatarUrl;
+                    applyAvatarToPreviews(currentAvatar);
+                    showToast('Ģn đại diện đã được cập nhật!');
+                    document.getElementById('btn-reset').style.display = '';
+                    setTimeout(() => wrap.classList.add('hidden'), 900);
+                } else {
+                    showToast(data.error || 'Tải lên thất bại', true);
+                    setTimeout(() => wrap.classList.add('hidden'), 1500);
+                }
+            } catch (e) {
+                showToast('Không kết nối được máy chủ', true);
+                setTimeout(() => wrap.classList.add('hidden'), 1500);
+            }
+        }
+
+        // Khôi phục ảnh mặc định
+        async function resetAvatar() {
+            if (!confirm('Khôi phục ảnh đại diện mặc định (avatar.svg)?')) return;
+            try {
+                const res = await fetch('/cai-dat/api/avatar/reset', { method: 'POST' });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    currentAvatar = data.avatarUrl || '/avatar.svg';
+                    applyAvatarToPreviews(currentAvatar);
+                    document.getElementById('btn-reset').style.display = 'none';
+                    showToast('Đã khôi phục ảnh mặc định');
+                } else {
+                    showToast(data.error || 'Thất bại', true);
+                }
+            } catch (e) {
+                showToast('Không kết nối được máy chủ', true);
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // KHỞI ĐỘNG
+        // ------------------------------------------------------------------
+        (function init() {
+            // Nếu đã có phiên đăng nhập thì vào thẳng trang cài đặt
+            initSettings();
+        })();
+    </script>
+</body>
+</html>

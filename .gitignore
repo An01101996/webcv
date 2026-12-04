@@ -1,0 +1,32 @@
+# ===== KHÔNG ĐƯỢC COMMIT FILE NÀY LÊN GITHUB =====
+# File chứa mật khẩu đăng nhập trang /cai-dat
+.env
+.env.local
+.env.*.local
+
+# ===== ẢNH AVT NGƯỜI DÙNG UPLOAD =====
+# Ảnh đại diện được upload từ trang Cài đặt (không đưa lên repo)
+# LƯU Ý: nếu muốn dùng ảnh thật trên bản deploy tĩnh (GitHub Pages),
+# hãy copy ảnh vào uploads/avatar.png và BỎ COMMENT dòng dưới, rồi commit.
+uploads/avatar.*
+uploads/*.png
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.webp
+
+# ===== LOG / SESSION CỦA SERVER LOCAL =====
+__server.log
+__server.err
+__session.txt
+
+# ===== NODE.JS =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ===== HỆ ĐIỐI =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,22 @@
+{
+  "name": "webcv",
+  "version": "1.0.0",
+  "description": "Digital CV & Portfolio - Đào Thị Hương Liên | Sushi-Meisterin & Chef de Partie",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "cv",
+    "portfolio",
+    "sushi",
+    "personal-website"
+  ],
+  "author": "Đào Thị Hương Liên",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đào Thị Hương Liên — Sushi-Meisterin & Chef de Partie</title>
+
+    <!-- Favicon: dùng luôn avatar.svg làm biểu tượng tab trình duyệt -->
+    <link rel="icon" type="image/svg+xml" href="avatar.svg">
+    <link rel="alternate icon" type="image/svg+xml" href="avatar.svg">
+    <!-- Favicon PNG dự phòng cho trình duyệt cũ / iOS -->
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="shortcut icon" type="image/svg+xml" href="avatar.svg">
+
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Plus Jakarta Sans, Inter & Noto Sans SC (cho tiếng Trung giản thể) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        warmGray: '#F3F1ED',
+                        coral: {
+                            50: '#FFF5F2',
+                            100: '#FFE8E0',
+                            500: '#F26440',
+                            600: '#D94E2B',
+                        },
+                        amberSoft: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            600: '#D97706',
+                        },
+                        sageSoft: {
+                            50: '#F2F7F4',
+                            100: '#E1EDE6',
+                            700: '#2E6F4E',
+                        },
+                        skySoft: {
+                            50: '#F0F7FF',
+                            100: '#E0EFFE',
+                            700: '#1D5FA7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gạch chân nghệ thuật kiểu Ali Abdaal */
+        .ali-underline {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .ali-underline::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 4px;
+            width: 100%;
+            height: 12px;
+            background-color: #FFE8E0;
+            z-index: -1;
+            border-radius: 4px;
+            transform: rotate(-0.5deg);
+        }
+
+        /* ============ TỐI ƯU GIAO DIỆN DI ĐỘNG (MOBILE) ============ */
+
+        /* 1. Ngăn tràn ngang toàn trang: mọi phần tử không vượt quá bề rộng viewport */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* 2. Menu di động (mobile drawer) - ẩn mặc định, hiện khi bật */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        #mobile-menu.is-open {
+            max-height: 26rem;
+            opacity: 1;
+            overflow-y: auto;
+        }
+
+        /* 3. Vùng an toàn cho iPhone (notch / home indicator) */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+            }
+        }
+
+        /* 4. Vùng bấm tối thiểu 44px theo chuẩn cảm ứng (Apple HIG / Material) */
+        @media (max-width: 767px) {
+
+            /* Nút ngôn ngữ: chiều cao thoải mái, bề rộng vừa đủ cho chữ */
+            #lang-switcher button {
+                min-height: 40px;
+                min-width: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding-left: 0.35rem;
+                padding-right: 0.35rem;
+            }
+
+            /* Nút sao chép Email / Số điện thoại */
+            .btn-copy {
+                min-width: 44px;
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Liên kết trong menu di động */
+            #mobile-menu a,
+            #mobile-menu button {
+                min-height: 48px;
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+
+            /* Nút mở menu di động */
+            #btn-menu {
+                min-width: 40px;
+                min-height: 40px;
+            }
+
+            /* Giảm khoảng đệm dọc cho màn hình hẹp */
+            section {
+                padding-top: 2.5rem;
+                padding-bottom: 2.5rem;
+            }
+
+            /* Khung trang trí quanh ảnh đại diện không được tràn ra ngoài */
+            .portrait-deco {
+                inset: -0.5rem !important;
+            }
+
+            /* Hàng ngôn ngữ: để nhãn trình độ xuống dòng thay vì tràn ngang */
+            .lang-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.375rem;
+            }
+        }
+
+        /* 4c. Màn hình rất hẹp (dưới 380px): thẻ thông tin cốt lõi xếp 1 cột
+               để nhãn dài (ví dụ "Arbeitserlaubnis") không bị cắt */
+        @media (max-width: 379px) {
+            #hero-badges {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+        }
+
+        /* 4b. Dưới 640px: nút In chuyển vào menu di động để giảm tải thanh header */
+        @media (max-width: 639px) {
+            #btn-print {
+                display: none;
+            }
+
+            /* Thu gọn cụm ngôn ngữ cho vừa thanh header trên màn hình 360px */
+            #lang-switcher {
+                padding: 0.2rem;
+                gap: 0;
+            }
+
+            #lang-switcher button {
+                min-width: 27px;
+                min-height: 36px;
+                padding-left: 0.3rem;
+                padding-right: 0.3rem;
+                font-size: 10px;
+            }
+
+            /* Header dùng padding nhỏ hơn để tiết kiệm chiều ngang */
+            header > div {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            /* Logo chữ nhỏ lại một chút trên mobile */
+            header a {
+                font-size: 1rem;
+                gap: 0.4rem;
+            }
+        }
+
+        /* 5. Màn hình rất hẹp (320px): thu gọn nhãn thương hiệu, giữ nguyên thông tin ở nơi khác */
+        @media (max-width: 359px) {
+            #brand-full {
+                display: none;
+            }
+
+            #brand-short {
+                display: inline;
+            }
+        }
+
+        /* 6. Trên màn hình lớn, nhãn đầy đủ luôn hiện */
+        @media (min-width: 360px) {
+            #brand-short {
+                display: none;
+            }
+        }
+
+        /* 7. Giảm hiệu ứng chuyển động cho người dùng nhạy cảm */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Tối ưu giao diện khi bấm nút In / Lưu PDF */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                color: #111827 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #E5E7EB !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 antialiased selection:bg-coral-100 selection:text-coral-600">
+
+    <!-- Thông báo Toast khi sao chép thông tin -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium no-print">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-message">Kopiert!</span>
+    </div>
+
+    <!-- Thanh điều hướng (Sticky Header) -->
+    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-stone-200/70 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Tên thương hiệu cá nhân -->
+            <a href="#" class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-stone-900 flex items-center gap-2 shrink-0">
+                <img id="brand-avatar" src="avatar.svg" alt="Đào Thị Hương Liên" class="w-8 h-8 rounded-xl object-cover shrink-0 shadow-sm ring-1 ring-stone-200/70" width="32" height="32">
+                <span id="brand-full">HUONG LIEN</span>
+                <span id="brand-short" class="hidden">HL</span>
+            </a>
+
+            <!-- Menu điều hướng nhanh (Desktop) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+                <a href="#expertise" class="hover:text-coral-600 transition-colors" data-i18n="nav_expertise">Kompetenzen</a>
+                <a href="#experience" class="hover:text-coral-600 transition-colors" data-i18n="nav_experience">Erfahrung</a>
+                <a href="#education" class="hover:text-coral-600 transition-colors" data-i18n="nav_education">Qualifikation</a>
+                <a href="#contact" class="hover:text-coral-600 transition-colors" data-i18n="nav_contact">Kontakt</a>
+            </nav>
+
+            <!-- Cụm nút chuyển ngôn ngữ & Tải PDF -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Nút chuyển đổi 4 ngôn ngữ: DE | EN | ZH | VI -->
+                <div id="lang-switcher" class="bg-stone-200/80 p-1 rounded-xl flex items-center gap-0.5 text-[11px] sm:text-xs font-bold" role="group" aria-label="Language Switcher">
+                    <button id="btn-de" onclick="setLanguage('de')" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all bg-white text-stone-900 shadow-sm" aria-label="Deutsch">
+                        DE
+                    </button>
+                    <button id="btn-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all text-stone-600 hover:text-stone-900" aria-label="English">
+                        EN
+                    </button>
+                    <button id="btn-zh" onclick="setLanguage('zh')" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all text-stone-600 hover:text-stone-900" aria-label="中文">
+                        中文
+                    </button>
+                    <button id="btn-vi" onclick="setLanguage('vi')" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all text-stone-600 hover:text-stone-900" aria-label="Tiếng Việt">
+                        VI
+                    </button>
+                </div>
+
+                <!-- Nút In / Tải PDF -->
+                <button id="btn-print" onclick="window.print()" class="bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm" aria-label="CV als PDF">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline" data-i18n="btn_print">CV als PDF</span>
+                </button>
+
+                <!-- Nút mở menu di động (chỉ hiện trên màn hình nhỏ) -->
+                <button id="btn-menu" onclick="toggleMobileMenu()" class="md:hidden bg-white border border-stone-200 text-stone-800 rounded-xl w-10 h-10 flex items-center justify-center shadow-sm active:scale-95 transition-transform" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu">
+                    <i data-lucide="menu" class="w-5 h-5" id="icon-menu-open"></i>
+                    <i data-lucide="x" class="w-5 h-5 hidden" id="icon-menu-close"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu di động dạng kéo xuống (Mobile Drawer) -->
+        <div id="mobile-menu" class="md:hidden border-t border-stone-200/70 bg-cream/95 backdrop-blur-md">
+            <nav class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-col text-sm font-medium text-stone-700">
+                <a href="#expertise" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_expertise">Kompetenzen</a>
+                <a href="#experience" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_experience">Erfahrung</a>
+                <a href="#education" onclick="closeMobileMenu()" class="py-3 border-b border-stone-200/60 hover:text-coral-600 transition-colors" data-i18n="nav_education">Qualifikation</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="py-3 hover:text-coral-600 transition-colors" data-i18n="nav_contact">Kontakt</a>
+
+                <!-- Nút in / tải PDF (chỉ hiện trên mobile, thay cho nút ở header) -->
+                <button onclick="window.print(); closeMobileMenu();" class="sm:hidden mt-2 mb-3 w-full bg-stone-900 text-white font-semibold px-5 py-3 rounded-2xl flex items-center justify-center gap-2 text-sm shadow-sm">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span data-i18n="btn_print">CV als PDF</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+        <!-- 1. HERO SECTION (Phong cách Ali Abdaal thân thiện, cởi mở) -->
+        <section class="pt-10 pb-14 sm:pt-16 sm:pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Cột nội dung bên trái -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Nhãn trạng thái tuyển dụng -->
+                    <div class="inline-flex items-center gap-2 bg-sageSoft-100 text-sageSoft-700 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span data-i18n="hero_badge">Verfügbar: 1 Monat nach Zusage • Bundesweit</span>
+                    </div>
+
+                    <!-- Tiêu đề chào hỏi -->
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
+                        <span data-i18n="hero_greeting">Hallo, ich bin</span>
+                        <span class="ali-underline text-stone-900">Đào Thị Hương Liên</span> 👋
+                    </h1>
+
+                    <!-- Chức danh chuyên môn -->
+                    <p class="text-lg sm:text-xl font-heading font-bold text-coral-600" data-i18n="hero_role">
+                        Sushi-Meisterin / Chef de Partie – Sushi (m/w/d)
+                    </p>
+
+                    <!-- Tóm tắt Kurzprofil -->
+                    <p class="text-stone-600 text-base sm:text-lg leading-relaxed" data-i18n="hero_summary">
+                        Staatlich anerkannte <strong>Fachkraft Küche (IHK FOSA)</strong> mit über 15 Jahren Berufserfahrung in der gehobenen Gastronomie, Fine-Dining-Konzepten und Systemgastronomie. Spezialisiert auf das Filetieren ganzer Fische, den Aufbau & die Leitung von Sushi-Bars, kreative Menüentwicklung sowie präzise Wareneinsatzkalkulation nach strengen HACCP-Standards.
+                    </p>
+
+                    <!-- Quick Badges thông tin cốt lõi -->
+                    <div id="hero-badges" class="grid grid-cols-2 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm print-shadow-none">
+                            <div class="w-9 h-9 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold" data-i18n="badge_qual_label">Anerkennung</p>
+                                <p class="text-xs sm:text-sm font-bold text-stone-800">IHK FOSA (2026)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm print-shadow-none">
+                            <div class="w-9 h-9 rounded-xl bg-amberSoft-50 text-amberSoft-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold" data-i18n="badge_visa_label">Arbeitserlaubnis</p>
+                                <p class="text-xs sm:text-sm font-bold text-stone-800">§ 18a AufenthG</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm print-shadow-none">
+                            <div class="w-9 h-9 rounded-xl bg-sageSoft-50 text-sageSoft-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold" data-i18n="badge_loc_label">Einsatzort</p>
+                                <p class="text-xs sm:text-sm font-bold text-stone-800" data-i18n="badge_loc_val">Potsdam / Bundesweit*</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm print-shadow-none">
+                            <div class="w-9 h-9 rounded-xl bg-skySoft-50 text-skySoft-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold" data-i18n="badge_exp_label">Erfahrung</p>
+                                <p class="text-xs sm:text-sm font-bold text-stone-800" data-i18n="badge_exp_val">15+ Jahre Gastronomie</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động chính (CTAs) -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2 no-print">
+                        <a href="#contact" class="bg-coral-500 hover:bg-coral-600 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-md shadow-coral-500/20 transition-all flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span data-i18n="cta_contact">Jetzt kontaktieren</span>
+                        </a>
+                        <a href="#experience" class="bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 font-semibold px-6 py-3.5 rounded-2xl transition-all flex items-center gap-2 text-sm sm:text-base">
+                            <span data-i18n="cta_experience">Werdegang ansehen</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột ảnh chân dung & Thẻ tóm tắt bên phải -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[15rem] sm:max-w-sm">
+                        <!-- Khung nền trang trí ấm áp -->
+                        <div class="portrait-deco absolute -inset-3 bg-gradient-to-tr from-coral-100 via-amberSoft-100 to-sageSoft-100 rounded-[2rem] transform rotate-2"></div>
+                        
+                        <div class="relative bg-white p-4 rounded-[1.75rem] shadow-lg border border-stone-100 print-shadow-none">
+                            <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#FFF6EC] via-[#FFE9D6] to-[#FAD8C3] relative flex items-end justify-center">
+                                <!-- Minh họa nữ đầu bếp Sushi phong cách Anime (SVG chất lượng cao, không phụ thuộc link ngoài) -->
+                                <svg id="hero-illustration" viewBox="0 0 400 480" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anime Illustration Sushi-Meisterin">
+                                    <defs>
+                                        <linearGradient id="bgWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFF8F0"/>
+                                            <stop offset="55%" stop-color="#FFEAD8"/>
+                                            <stop offset="100%" stop-color="#FAD4BC"/>
+                                        </linearGradient>
+                                        <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#352B38"/>
+                                            <stop offset="100%" stop-color="#1E1822"/>
+                                        </linearGradient>
+                                        <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFE5D4"/>
+                                            <stop offset="100%" stop-color="#F7C7AE"/>
+                                        </linearGradient>
+                                        <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFFFFF"/>
+                                            <stop offset="100%" stop-color="#F1EFEA"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Nền pastel & Vòng hào quang trang trí -->
+                                    <rect width="400" height="480" fill="url(#bgWarm)"/>
+                                    <circle cx="200" cy="185" r="128" fill="#FFFFFF" opacity="0.65"/>
+                                    <circle cx="200" cy="185" r="112" fill="none" stroke="#F26440" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.35"/>
+
+                                    <!-- Hoa anh đào & chi tiết trang trí lơ lửng -->
+                                    <g opacity="0.7">
+                                        <circle cx="72" cy="95" r="5" fill="#F8A599"/>
+                                        <circle cx="332" cy="115" r="6" fill="#F8A599"/>
+                                        <circle cx="315" cy="72" r="3.5" fill="#F26440"/>
+                                        <circle cx="88" cy="160" r="3.5" fill="#E89B3C"/>
+                                    </g>
+
+                                    <!-- Tóc sau (Búi tóc gọn gàng kiểu đầu bếp Nhật) -->
+                                    <circle cx="200" cy="92" r="34" fill="url(#hairGrad)"/>
+                                    <path d="M132 165 C128 215, 138 255, 152 275 L248 275 C262 255, 272 215, 268 165 Z" fill="url(#hairGrad)"/>
+
+                                    <!-- Cổ & Bóng đổ cổ -->
+                                    <rect x="184" y="218" width="32" height="42" rx="12" fill="url(#skinGrad)"/>
+                                    <path d="M184 224 Q200 235 216 224 L216 236 Q200 245 184 236 Z" fill="#E6B095" opacity="0.6"/>
+
+                                    <!-- Trang phục đầu bếp Nhật truyền thống (Happi / Chef Coat trắng viền xanh navy & đỏ san hô) -->
+                                    <path d="M98 395 C102 305, 136 266, 178 256 L222 256 C264 266, 298 305, 302 395 Z" fill="url(#coatGrad)" stroke="#E2DDD5" stroke-width="2"/>
+                                    <!-- Cổ áo đắp chéo kiểu Nhật (Kimono Collar) -->
+                                    <path d="M174 256 L204 318 L188 326 L160 264 Z" fill="#1E293B"/>
+                                    <path d="M226 256 L194 318 L210 326 L240 264 Z" fill="#1E293B"/>
+                                    <path d="M168 258 L200 314 L232 258" fill="none" stroke="#F26440" stroke-width="3.5" stroke-linecap="round"/>
+
+                                    <!-- Khuôn mặt Anime hiền hậu, rạng rỡ -->
+                                    <path d="M144 152 C144 114, 256 114, 256 152 C256 196, 232 228, 200 230 C168 228, 144 196, 144 152 Z" fill="url(#skinGrad)"/>
+
+                                    <!-- Tai -->
+                                    <ellipse cx="142" cy="172" rx="7" ry="12" fill="#F7C7AE"/>
+                                    <ellipse cx="258" cy="172" rx="7" ry="12" fill="#F7C7AE"/>
+
+                                    <!-- Mái tóc trước & Tóc mai ôm mặt -->
+                                    <path d="M140 158 C140 105, 260 105, 260 158 C254 134, 240 128, 226 146 C218 130, 206 128, 198 148 C188 130, 174 128, 166 146 C154 130, 144 136, 140 158 Z" fill="url(#hairGrad)"/>
+                                    <path d="M142 152 C138 182, 145 208, 155 220 C150 198, 149 175, 152 158 Z" fill="url(#hairGrad)"/>
+                                    <path d="M258 152 C262 182, 255 208, 245 220 C250 198, 251 175, 248 158 Z" fill="url(#hairGrad)"/>
+
+                                    <!-- Khăn buộc đầu đầu bếp Nhật (Hachimaki) -->
+                                    <path d="M142 126 Q200 116 258 126 L256 141 Q200 131 144 141 Z" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1.5"/>
+                                    <!-- Biểu tượng mặt trời / chấm tròn đỏ san hô trên khăn -->
+                                    <circle cx="200" cy="128" r="6" fill="#F26440"/>
+                                    <!-- Nút thắt khăn bên cạnh -->
+                                    <path d="M256 130 L272 122 L268 135 Z" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
+                                    <path d="M256 135 L274 143 L266 149 Z" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
+
+                                    <!-- Chân mày & Đôi mắt Anime long lanh -->
+                                    <path d="M161 156 Q172 151 183 155" fill="none" stroke="#352B38" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M217 155 Q228 151 239 156" fill="none" stroke="#352B38" stroke-width="2.2" stroke-linecap="round"/>
+
+                                    <!-- Mắt trái -->
+                                    <ellipse cx="172" cy="171" rx="10" ry="11.5" fill="#2A212C"/>
+                                    <ellipse cx="172" cy="173" rx="7.5" ry="8" fill="#5B3A29"/>
+                                    <circle cx="168.5" cy="167" r="3.2" fill="#FFFFFF"/>
+                                    <circle cx="175.5" cy="175" r="1.6" fill="#FFFFFF"/>
+                                    <path d="M160 168 Q172 158 184 168" fill="none" stroke="#1E1822" stroke-width="2.6" stroke-linecap="round"/>
+
+                                    <!-- Mắt phải -->
+                                    <ellipse cx="228" cy="171" rx="10" ry="11.5" fill="#2A212C"/>
+                                    <ellipse cx="228" cy="173" rx="7.5" ry="8" fill="#5B3A29"/>
+                                    <circle cx="224.5" cy="167" r="3.2" fill="#FFFFFF"/>
+                                    <circle cx="231.5" cy="175" r="1.6" fill="#FFFFFF"/>
+                                    <path d="M216 168 Q228 158 240 168" fill="none" stroke="#1E1822" stroke-width="2.6" stroke-linecap="round"/>
+
+                                    <!-- Má hồng nhẹ & Nụ cười tự tin -->
+                                    <ellipse cx="158" cy="187" rx="8" ry="4.5" fill="#F26440" opacity="0.28"/>
+                                    <ellipse cx="242" cy="187" rx="8" ry="4.5" fill="#F26440" opacity="0.28"/>
+                                    <path d="M198 184 L196 190 L200 191" fill="none" stroke="#D99B7E" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M190 202 Q200 211 210 202" fill="none" stroke="#C96452" stroke-width="2.5" stroke-linecap="round"/>
+
+                                    <!-- Khay gỗ Sushi (Geta) cầm trên tay với Nigiri cá hồi & trứng -->
+                                    <g transform="translate(0, -10)">
+                                        <!-- Khay gỗ Hinoki -->
+                                        <rect x="122" y="346" width="156" height="14" rx="4" fill="#E2B47D" stroke="#C49158" stroke-width="1.5"/>
+                                        <rect x="142" y="360" width="14" height="10" rx="2" fill="#C49158"/>
+                                        <rect x="244" y="360" width="14" height="10" rx="2" fill="#C49158"/>
+
+                                        <!-- Miếng Sushi Nigiri Cá Hồi (Salmon Nigiri) -->
+                                        <rect x="145" y="335" width="32" height="11" rx="5" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                                        <path d="M142 336 Q161 325 180 336 Q178 341 161 340 Q144 341 142 336 Z" fill="#FF785A"/>
+                                        <path d="M150 333 L156 338 M160 332 L166 338 M170 333 L174 337" stroke="#FFD6CC" stroke-width="1.4" stroke-linecap="round"/>
+
+                                        <!-- Miếng Sushi Nigiri Cá Ngừ (Maguro Nigiri) -->
+                                        <rect x="188" y="335" width="32" height="11" rx="5" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                                        <path d="M185 336 Q204 325 223 336 Q221 341 204 340 Q187 341 185 336 Z" fill="#D9383A"/>
+
+                                        <!-- Miếng Sushi Trứng Cuộn (Tamago Nigiri với dải rong biển Nori) -->
+                                        <rect x="230" y="335" width="30" height="11" rx="5" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+                                        <rect x="229" y="328" width="32" height="9" rx="3" fill="#FACC15"/>
+                                        <rect x="241" y="328" width="8" height="18" fill="#1F2937"/>
+
+                                        <!-- Bàn tay giữ khay -->
+                                        <ellipse cx="136" cy="354" rx="11" ry="8" fill="url(#skinGrad)" stroke="#E6B095" stroke-width="1.2"/>
+                                        <ellipse cx="264" cy="354" rx="11" ry="8" fill="url(#skinGrad)" stroke="#E6B095" stroke-width="1.2"/>
+                                    </g>
+                                </svg>
+
+                                <!-- Ảnh đại diện do người dùng tải lên từ trang Cài đặt (ẩn mặc định) -->
+                                <img id="hero-avatar" src="" alt=""
+                                     class="hidden absolute inset-0 w-full h-full object-cover">
+
+                                <!-- Thẻ nổi góc dưới ảnh -->
+                                <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-3.5 rounded-xl shadow-sm border border-stone-100">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-heading font-bold text-stone-900 text-sm">Đào Thị Hương Liên</p>
+                                            <p class="text-xs text-stone-500" data-i18n="photo_sub">Geb. 25.09.1991 • Potsdam</p>
+                                        </div>
+                                        <span class="text-xl" title="Sushi & Fine Dining">🍣</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. PHẦN CHUYÊN MÔN CỐT LÕI (4 thẻ màu pastel bo góc đặc trưng Ali Abdaal) -->
+        <section id="expertise" class="py-12 sm:py-16 border-t border-stone-200/70">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-coral-600" data-i18n="sec_exp_tag">Meine Stärken</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1.5" data-i18n="sec_exp_title">
+                    Wie ich Ihr Restaurant bereichern kann
+                </h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base" data-i18n="sec_exp_sub">
+                    Handwerkliche Präzision aus der japanischen Küche kombiniert mit strukturierter Küchenorganisation nach deutschen Standards.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Thẻ 1: Coral Pastel -->
+                <div class="bg-coral-50/90 border border-coral-100 rounded-3xl p-6 sm:p-7 transition-transform hover:-translate-y-1 print-break-inside">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-coral-600 flex items-center justify-center shadow-sm mb-5 text-2xl">
+                        🍣
+                    </div>
+                    <h3 class="font-heading text-lg sm:text-xl font-bold text-stone-900 mb-2.5" data-i18n="card1_title">
+                        Sushi & Sashimi auf Fine-Dining-Niveau
+                    </h3>
+                    <p class="text-stone-700 text-sm sm:text-base leading-relaxed" data-i18n="card1_desc">
+                        Perfekte Reis-Zubereitung, fachgerechtes Filetieren ganzer Fische sowie kunstvolle Zubereitung von Nigiri, Maki und Sashimi. Höchster Anspruch an Frische, Schnitttechnik und Ästhetik.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2: Amber Pastel -->
+                <div class="bg-amberSoft-50/90 border border-amberSoft-100 rounded-3xl p-6 sm:p-7 transition-transform hover:-translate-y-1 print-break-inside">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-amberSoft-600 flex items-center justify-center shadow-sm mb-5 text-2xl">
+                        🔪
+                    </div>
+                    <h3 class="font-heading text-lg sm:text-xl font-bold text-stone-900 mb-2.5" data-i18n="card2_title">
+                        Sushi-Bar-Aufbau & Kalte Küche
+                    </h3>
+                    <p class="text-stone-700 text-sm sm:text-base leading-relaxed" data-i18n="card2_desc">
+                        Konzeptioneller Neuaufbau und strukturierte Organisation von Sushi-Bars sowie Ablaufoptimierung bei hoher Gästezahl. Fundierte Erfahrung am Posten Garde Manger (Kalte Küche) und Basis-Patisserie.
+                    </p>
+                </div>
+
+                <!-- Thẻ 3: Sage Pastel -->
+                <div class="bg-sageSoft-50/90 border border-sageSoft-100 rounded-3xl p-6 sm:p-7 transition-transform hover:-translate-y-1 print-break-inside">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-sageSoft-700 flex items-center justify-center shadow-sm mb-5 text-2xl">
+                        📊
+                    </div>
+                    <h3 class="font-heading text-lg sm:text-xl font-bold text-stone-900 mb-2.5" data-i18n="card3_title">
+                        Menüentwicklung & Wareneinsatz
+                    </h3>
+                    <p class="text-stone-700 text-sm sm:text-base leading-relaxed" data-i18n="card3_desc">
+                        Entwicklung kreativer saisonaler Spezialitäten und hauseigener Signature-Saucen. Präzise Kalkulation des Wareneinsatzes, Einkaufsplanung und effiziente Lagerhaltung ohne Qualitätsverlust.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4: Sky Pastel -->
+                <div class="bg-skySoft-50/90 border border-skySoft-100 rounded-3xl p-6 sm:p-7 transition-transform hover:-translate-y-1 print-break-inside">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-skySoft-700 flex items-center justify-center shadow-sm mb-5 text-2xl">
+                        🛡️
+                    </div>
+                    <h3 class="font-heading text-lg sm:text-xl font-bold text-stone-900 mb-2.5" data-i18n="card4_title">
+                        Teamführung & HACCP-Qualität
+                    </h3>
+                    <p class="text-stone-700 text-sm sm:text-base leading-relaxed" data-i18n="card4_desc">
+                        Langjährige Führungserfahrung als Sushi Headchef und Sous Chef. Einarbeitung neuer Teammitglieder, souveräne Postenführung und kompromisslose Einhaltung aller HACCP-Hygienerichtlinien.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LỘ TRÌNH KINH NGHIỆM LÀM VIỆC (Chia rõ tại Đức & Việt Nam, sạch sẽ, không trùng lặp) -->
+        <section id="experience" class="py-12 sm:py-16 border-t border-stone-200/70">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-coral-600" data-i18n="sec_work_tag">Berufserfahrung</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1.5" data-i18n="sec_work_title">
+                    Mein beruflicher Werdegang
+                </h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base" data-i18n="sec_work_sub">
+                    Vom klassischen Kücheneinstieg über Fine-Dining-Küchenleitung in Vietnam bis zur anerkannten Fachkraft in Deutschland.
+                </p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- GIAI ĐOẠN 1: TẠI ĐỨC (DEUTSCHLAND) -->
+                <div>
+                    <div class="inline-flex items-center gap-2.5 bg-white border border-stone-200 px-4 py-2 rounded-2xl shadow-sm mb-6">
+                        <span class="text-lg">🇩🇪</span>
+                        <h3 class="font-heading font-bold text-stone-900 text-base sm:text-lg" data-i18n="work_de_heading">
+                            Berufserfahrung in Deutschland
+                        </h3>
+                    </div>
+
+                    <div class="relative border-l-2 border-coral-200 ml-3 sm:ml-4 space-y-6">
+                        
+                        <!-- Mốc 1: Kengs Landhouse -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-coral-500 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-coral-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job1_title">Sushi-Köchin</h4>
+                                        <p class="text-coral-600 font-semibold text-sm">Kengs Landhouse • Potsdam</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-coral-50 text-coral-600 w-fit" data-i18n="job1_date">
+                                        10/2026 – heute
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-coral-500">
+                                    <li data-i18n="job1_b1">Zubereitung hochwertiger Sushi- und Sashimi-Spezialitäten im laufenden À-la-carte-Geschäft</li>
+                                    <li data-i18n="job1_b2">Sicherstellung der Frischequalität, sorgfältiges Mise en Place und Einhaltung aller Hygienevorschriften</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mốc 2: Blu Bowl -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-stone-300 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-coral-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job2_title">Sushi-Chefin / Aufbau & Leitung Sushi-Bar</h4>
+                                        <p class="text-stone-700 font-semibold text-sm">Blu Bowl • Nürnberg / Fürth</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 w-fit">
+                                        05/2026 – 09/2026
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-coral-500">
+                                    <li data-i18n="job2_b1">Konzeptioneller Neuaufbau und operative Leitung der Sushi-Bar inklusive Ablaufoptimierung</li>
+                                    <li data-i18n="job2_b2">Entwicklung von Rezepturen und Signature-Saucen sowie Kalkulation des Wareneinsatzes</li>
+                                    <li data-i18n="job2_b3">Umsetzung und Kontrolle der HACCP-Hygienestandards im laufenden Betrieb</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mốc 3: CDG GmbH -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-stone-300 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-coral-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job3_title">Köchin (Sushi & Asiatische Küche)</h4>
+                                        <p class="text-stone-700 font-semibold text-sm">CDG GmbH (CoDung 2011 & Ramencado Flagship) • Nürnberg</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 w-fit">
+                                        05/2025 – 04/2026
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-coral-500">
+                                    <li data-i18n="job3_b1">Verantwortung für den Sushi-Posten sowie die warme und kalte asiatische Küche bei hoher Gästezahl</li>
+                                    <li data-i18n="job3_b2">Qualitätskontrolle beim Wareneingang, fachgerechte Lagerhaltung und Umsetzung der HACCP-Richtlinien</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- GIAI ĐOẠN 2: TẠI VIỆT NAM (VIETNAM - Đã gộp gọn chính xác các mốc) -->
+                <div>
+                    <div class="inline-flex items-center gap-2.5 bg-white border border-stone-200 px-4 py-2 rounded-2xl shadow-sm mb-6">
+                        <span class="text-lg">🇻🇳</span>
+                        <h3 class="font-heading font-bold text-stone-900 text-base sm:text-lg" data-i18n="work_vn_heading">
+                            Berufserfahrung in Vietnam
+                        </h3>
+                    </div>
+
+                    <div class="relative border-l-2 border-stone-200 ml-3 sm:ml-4 space-y-6">
+
+                        <!-- Mốc 4: Umami Dining -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-stone-400 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-stone-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job4_title">Sushi Headchef (Küchenleitung Sushi)</h4>
+                                        <p class="text-stone-700 font-semibold text-sm">Umami Dining (Modernes Restaurantkonzept) • Hanoi</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 w-fit">
+                                        02/2023 – 04/2025
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-stone-400">
+                                    <li data-i18n="job4_b1">Gesamtverantwortung für die Sushi-Küche, Menügestaltung und saisonale Kreationen</li>
+                                    <li data-i18n="job4_b2">Fachgerechtes Filetieren ganzer Fische, Einkaufsplanung, Kostenkontrolle und Teamführung</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mốc 5: Tassui Fine Dining & Nhân Sushi -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-stone-300 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-stone-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job5_title">Sushi Headchef & Sous Chef</h4>
+                                        <p class="text-stone-700 font-semibold text-sm">Tassui Fine Dining & Nhân Sushi • Ho-Chi-Minh-Stadt</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 w-fit" data-i18n="job5_date">
+                                        2020 – 2022 (2,5 Jahre)
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-stone-400">
+                                    <li data-i18n="job5_b1">Aufstieg von der stellvertretenden Sushi-Leitung (Nhân Sushi) zur Sushi Headchef & Sous Chef im gehobenen Fine-Dining-Restaurant Tassui</li>
+                                    <li data-i18n="job5_b2">Operative Führung des Küchenteams, Qualitätssicherung auf Fine-Dining-Niveau und Entwicklung exklusiver Sushi- und Saucen-Kompositionen</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mốc 6: Japanische Gastronomie -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-stone-300 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-stone-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job6_title">Sushi-Köchin (Commis bis Chef de Partie Sushi)</h4>
+                                        <p class="text-stone-700 font-semibold text-sm" data-i18n="job6_place">Japanische Gastronomie • Vietnam</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 w-fit" data-i18n="job6_date">
+                                        2017 – 2020 (3 Jahre)
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-stone-400">
+                                    <li data-i18n="job6_b1">Spezialisierung auf die japanische Küche: Reis-Zubereitung, Fischzuschnitt, Nigiri, Maki und Sashimi</li>
+                                    <li data-i18n="job6_b2">Eigenverantwortliche Führung des Hauptpostens nach zweijähriger Einarbeitung</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mốc 7: Asiatische & Europäische Küche -->
+                        <div class="relative pl-6 sm:pl-8 print-break-inside">
+                            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-stone-300 ring-4 ring-cream"></span>
+                            <div class="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-sm hover:border-stone-300 transition-colors print-shadow-none">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold text-lg text-stone-900" data-i18n="job7_title">Köchin – Asiatische Küche & Garde Manger (Europäische Küche)</h4>
+                                        <p class="text-stone-700 font-semibold text-sm" data-i18n="job7_place">Gehobene Gastronomie & Hotellerie • Vietnam</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700 w-fit" data-i18n="job7_date">
+                                        2011 – 2017 (7 Jahre)
+                                    </span>
+                                </div>
+                                <ul class="space-y-2 text-stone-600 text-sm sm:text-base list-disc list-inside marker:text-stone-400">
+                                    <li data-i18n="job7_b1">Europäische Küche (3 Jahre): Posten Garde Manger (Kalte Küche) sowie Herstellung ausgewählter Backwaren und Desserts</li>
+                                    <li data-i18n="job7_b2">Asiatische Küche (4 Jahre): Einstieg als Köchin und Aufstieg zur Postenchefin (Chef de Partie) für den Salat- und Vorspeisenbereich</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HỌC VẤN, CHỨNG NHẬN & NGÔN NGỮ -->
+        <section id="education" class="py-12 sm:py-16 border-t border-stone-200/70">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+                
+                <!-- Cột Học vấn & Công nhận bằng cấp tại Đức -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-coral-600" data-i18n="sec_edu_tag">Ausbildung & Anerkennung</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1.5" data-i18n="sec_edu_title">
+                            Qualifikation & Abschlüsse
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- IHK FOSA -->
+                        <div class="bg-white border-2 border-coral-100 rounded-3xl p-6 shadow-sm print-shadow-none print-break-inside">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="badge-check" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block text-xs font-bold text-coral-600 bg-coral-50 px-2.5 py-0.5 rounded-md mb-1.5">02/2026</span>
+                                    <h3 class="font-heading font-bold text-lg text-stone-900" data-i18n="edu1_title">
+                                        Staatlich anerkannte Fachkraft Küche
+                                    </h3>
+                                    <p class="text-stone-600 text-sm font-medium mt-0.5">
+                                        IHK FOSA (Foreign Skills Approval), Nürnberg
+                                    </p>
+                                    <p class="text-stone-500 text-xs sm:text-sm mt-2" data-i18n="edu1_desc">
+                                        Offizielle Gleichwertigkeitsfeststellung der Berufsqualifikation in Deutschland.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trường Nghề Nấu Ăn Việt Nam -->
+                        <div class="bg-white border border-stone-200/80 rounded-3xl p-6 shadow-sm print-shadow-none print-break-inside">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block text-xs font-bold text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-md mb-1.5">26.11.2011</span>
+                                    <h3 class="font-heading font-bold text-lg text-stone-900" data-i18n="edu2_title">
+                                        Staatlich geprüfte Fachausbildung im Bereich Kochkunst / Gastronomie
+                                    </h3>
+                                    <p class="text-stone-600 text-sm font-medium mt-0.5" data-i18n="edu2_place">
+                                        Berufsfachschule für Kochkunst, Vietnam
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Ngôn ngữ & Chuyên môn kỹ thuật -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-coral-600" data-i18n="sec_lang_tag">Kommunikation</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1.5" data-i18n="sec_lang_title">
+                            Sprachkenntnisse
+                        </h2>
+                    </div>
+
+                    <div class="bg-white border border-stone-200/80 rounded-3xl p-6 shadow-sm space-y-5 print-shadow-none print-break-inside">
+                        <!-- Tiếng Việt -->
+                        <div>
+                            <div class="lang-row flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-stone-900 text-sm flex items-center gap-2">🇻🇳 <span data-i18n="lang_vi">Vietnamesisch</span></span>
+                                <span class="text-xs font-semibold text-sageSoft-700 bg-sageSoft-50 px-2.5 py-0.5 rounded-full" data-i18n="lang_vi_lvl">Muttersprache</span>
+                            </div>
+                            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full w-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tiếng Đức -->
+                        <div>
+                            <div class="lang-row flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-stone-900 text-sm flex items-center gap-2">🇩🇪 <span data-i18n="lang_de">Deutsch</span></span>
+                                <span class="text-xs font-semibold text-coral-600 bg-coral-50 px-2.5 py-0.5 rounded-full" data-i18n="lang_de_lvl">B1-Niveau (Zertifikat in Vorb.)</span>
+                            </div>
+                            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                                <div class="bg-coral-500 h-full rounded-full w-[68%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tiếng Anh -->
+                        <div>
+                            <div class="lang-row flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-stone-900 text-sm flex items-center gap-2">🇬🇧 <span data-i18n="lang_en">Englisch</span></span>
+                                <span class="text-xs font-semibold text-skySoft-700 bg-skySoft-50 px-2.5 py-0.5 rounded-full" data-i18n="lang_en_lvl">Gute Küchen- & Fachkenntnisse</span>
+                            </div>
+                            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                                <div class="bg-sky-500 h-full rounded-full w-[75%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tiếng Trung -->
+                        <div>
+                            <div class="lang-row flex justify-between items-center mb-1.5">
+                                <span class="font-bold text-stone-900 text-sm flex items-center gap-2">🇨🇳 <span data-i18n="lang_zh">Chinesisch</span></span>
+                                <span class="text-xs font-semibold text-amberSoft-600 bg-amberSoft-50 px-2.5 py-0.5 rounded-full" data-i18n="lang_zh_lvl">Gute Konversationskenntnisse</span>
+                            </div>
+                            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full w-[65%]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ từ khóa chuyên môn (Tags) -->
+                    <div class="bg-warmGray/80 rounded-3xl p-5 print-break-inside">
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3" data-i18n="tags_title">Fachliche Schwerpunkte</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200/70">Fischverarbeitung & Filetieren</span>
+                            <span class="bg-white text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200/70">Sushi & Sashimi Fine-Dining</span>
+                            <span class="bg-white text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200/70">Garde Manger</span>
+                            <span class="bg-white text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200/70">Basis-Patisserie</span>
+                            <span class="bg-white text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200/70">Wareneinsatzkalkulation</span>
+                            <span class="bg-white text-stone-700 text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200/70">HACCP-Management</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. CONTACT CARD ẤM ÁP CUỐI TRANG -->
+        <section id="contact" class="py-12 sm:py-16 border-t border-stone-200/70">
+            <div class="bg-gradient-to-br from-coral-50 via-amberSoft-50/70 to-white border border-coral-100 rounded-[2rem] p-7 sm:p-12 shadow-sm print-shadow-none print-break-inside">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-coral-600">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="contact_tag">Kontakt & Bewerbung</span>
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-stone-900 leading-tight" data-i18n="contact_title">
+                            Lassen Sie uns persönlich sprechen!
+                        </h2>
+                        <p class="text-stone-600 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+                            Ich freue mich auf ein Kennenlernen oder ein Probearbeiten in Ihrem Haus. Ein Umzug innerhalb Deutschlands ist bei Unterstützung bei der Wohnungssuche / Personalunterkunft jederzeit möglich.
+                        </p>
+
+                        <!-- Thông tin địa chỉ & điều kiện chuyển chỗ ở -->
+                        <div class="pt-2 space-y-2 text-sm text-stone-700">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="home" class="w-4 h-4 text-coral-600 shrink-0 mt-1"></i>
+                                <span data-i18n="contact_address"><strong>Adresse:</strong> Dortustr. 8, 14467 Potsdam</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="compass" class="w-4 h-4 text-coral-600 shrink-0 mt-1"></i>
+                                <span data-i18n="contact_relocation"><strong>Einsatzort:</strong> Bundesweit (bei Unterstützung bei der Wohnungssuche / Personalunterkunft)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Các nút liên hệ & sao chép 1 chạm -->
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <!-- Thẻ Email -->
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+                            <a href="mailto:huonglien2509@gmail.com" class="flex items-center gap-3 min-w-0 group">
+                                <div class="w-10 h-10 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center shrink-0 group-hover:bg-coral-500 group-hover:text-white transition-colors">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-stone-400 font-semibold">E-Mail</p>
+                                    <p class="text-sm font-bold text-stone-900 truncate">huonglien2509@gmail.com</p>
+                                </div>
+                            </a>
+                            <button onclick="copyText('huonglien2509@gmail.com', 'email')" class="btn-copy p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 transition-colors shrink-0 no-print" title="E-Mail kopieren" aria-label="E-Mail kopieren">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Thẻ Điện thoại -->
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+                            <a href="tel:+4915757071528" class="flex items-center gap-3 min-w-0 group">
+                                <div class="w-10 h-10 rounded-xl bg-sageSoft-50 text-sageSoft-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-stone-400 font-semibold" data-i18n="contact_phone_label">Telefon / WhatsApp</p>
+                                    <p class="text-sm font-bold text-stone-900 truncate">+49 1575 7071528</p>
+                                </div>
+                            </a>
+                            <button onclick="copyText('+49 1575 7071528', 'phone')" class="btn-copy p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 transition-colors shrink-0 no-print" title="Nummer kopieren" aria-label="Nummer kopieren">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Nút tải bản in CV -->
+                        <button onclick="window.print()" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3.5 px-5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm no-print">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span data-i18n="contact_download_btn">Lebenslauf drucken / als PDF speichern</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer tối giản -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 border-t border-stone-200/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2026 Đào Thị Hương Liên • Potsdam, Deutschland</p>
+        <p data-i18n="footer_note">Digitaler Lebenslauf & Portfolio • Stand: 04.12.2026</p>
+    </footer>
+
+    <!-- Script xử lý đa ngôn ngữ (DE / EN / ZH / VI) và tiện ích -->
+    <script>
+        // Khởi tạo icons Lucide
+        lucide.createIcons();
+
+        // ================================================================
+        // ẢNH ĐẠI DIỆN (bản deploy tĩnh - GitHub Pages)
+        //  Thứ tự ưu tiên: uploads/avatar.* (do commit lên repo) -> avatar.svg
+        //  Dùng Image() để thử từng đường dẫn, không cần server API.
+        // ================================================================
+        const AVATAR_CANDIDATES = [
+            'uploads/avatar.png',
+            'uploads/avatar.jpg',
+            'uploads/avatar.jpeg',
+            'uploads/avatar.webp',
+            'uploads/avatar.svg',
+            'uploads/avatar.gif'
+        ];
+
+        function applyAvatar(url) {
+            // Ẩn minh họa SVG, hiện ảnh thật ở vị trí ảnh chân dung
+            const heroImg = document.getElementById('hero-avatar');
+            const heroSvg = document.getElementById('hero-illustration');
+            if (heroImg && heroSvg) {
+                heroImg.src = url;
+                heroImg.classList.remove('hidden');
+                heroSvg.classList.add('hidden');
+            }
+
+            // Cập nhật logo trên header
+            const brandImg = document.getElementById('brand-avatar');
+            if (brandImg) brandImg.src = url;
+
+            // Cập nhật favicon cho tab trình duyệt
+            const favicon = document.querySelector('link[rel="icon"]');
+            if (favicon) {
+                favicon.href = url;
+                favicon.type = url.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+            }
+        }
+
+        function loadUploadedAvatar() {
+            let index = 0;
+
+            function tryNext() {
+                if (index >= AVATAR_CANDIDATES.length) return; // không có ảnh nào -> giữ avatar.svg
+
+                const candidate = AVATAR_CANDIDATES[index++];
+                const probe = new Image();
+                probe.onload = () => applyAvatar(candidate);
+                probe.onerror = () => tryNext();
+                probe.src = candidate;
+            }
+
+            tryNext();
+        }
+
+        loadUploadedAvatar();
+
+        // Từ điển 4 ngôn ngữ: Đức (DE) - Anh (EN) - Trung Giản Thể (ZH) - Việt (VI)
+        const translations = {
+            de: {
+                nav_expertise: "Kompetenzen",
+                nav_experience: "Erfahrung",
+                nav_education: "Qualifikation",
+                nav_contact: "Kontakt",
+                btn_print: "CV als PDF",
+                hero_badge: "Verfügbar: 1 Monat nach Zusage • Bundesweit",
+                hero_greeting: "Hallo, ich bin",
+                hero_role: "Sushi-Meisterin / Chef de Partie – Sushi (m/w/d)",
+                hero_summary: "Staatlich anerkannte <strong>Fachkraft Küche (IHK FOSA)</strong> mit über 15 Jahren Berufserfahrung in der gehobenen Gastronomie, Fine-Dining-Konzepten und Systemgastronomie. Spezialisiert auf das Filetieren ganzer Fische, den Aufbau & die Leitung von Sushi-Bars, kreative Menüentwicklung sowie präzise Wareneinsatzkalkulation nach strengen HACCP-Standards.",
+                badge_qual_label: "Anerkennung",
+                badge_visa_label: "Arbeitserlaubnis",
+                badge_loc_label: "Einsatzort",
+                badge_loc_val: "Potsdam / Bundesweit*",
+                badge_exp_label: "Erfahrung",
+                badge_exp_val: "15+ Jahre Gastronomie",
+                cta_contact: "Jetzt kontaktieren",
+                cta_experience: "Werdegang ansehen",
+                photo_sub: "Geb. 25.09.1991 • Potsdam",
+                sec_exp_tag: "Meine Stärken",
+                sec_exp_title: "Wie ich Ihr Restaurant bereichern kann",
+                sec_exp_sub: "Handwerkliche Präzision aus der japanischen Küche kombiniert mit strukturierter Küchenorganisation nach deutschen Standards.",
+                card1_title: "Sushi & Sashimi auf Fine-Dining-Niveau",
+                card1_desc: "Perfekte Reis-Zubereitung, fachgerechtes Filetieren ganzer Fische sowie kunstvolle Zubereitung von Nigiri, Maki und Sashimi. Höchster Anspruch an Frische, Schnitttechnik und Ästhetik.",
+                card2_title: "Sushi-Bar-Aufbau & Kalte Küche",
+                card2_desc: "Konzeptioneller Neuaufbau und strukturierte Organisation von Sushi-Bars sowie Ablaufoptimierung bei hoher Gästezahl. Fundierte Erfahrung am Posten Garde Manger (Kalte Küche) und Basis-Patisserie.",
+                card3_title: "Menüentwicklung & Wareneinsatz",
+                card3_desc: "Entwicklung kreativer saisonaler Spezialitäten und hauseigener Signature-Saucen. Präzise Kalkulation des Wareneinsatzes, Einkaufsplanung und effiziente Lagerhaltung ohne Qualitätsverlust.",
+                card4_title: "Teamführung & HACCP-Qualität",
+                card4_desc: "Langjährige Führungserfahrung als Sushi Headchef und Sous Chef. Einarbeitung neuer Teammitglieder, souveräne Postenführung und kompromisslose Einhaltung aller HACCP-Hygienerichtlinien.",
+                sec_work_tag: "Berufserfahrung",
+                sec_work_title: "Mein beruflicher Werdegang",
+                sec_work_sub: "Vom klassischen Kücheneinstieg über Fine-Dining-Küchenleitung in Vietnam bis zur anerkannten Fachkraft in Deutschland.",
+                work_de_heading: "Berufserfahrung in Deutschland",
+                job1_title: "Sushi-Köchin",
+                job1_date: "10/2026 – heute",
+                job1_b1: "Zubereitung hochwertiger Sushi- und Sashimi-Spezialitäten im laufenden À-la-carte-Geschäft",
+                job1_b2: "Sicherstellung der Frischequalität, sorgfältiges Mise en Place und Einhaltung aller Hygienevorschriften",
+                job2_title: "Sushi-Chefin / Aufbau & Leitung Sushi-Bar",
+                job2_b1: "Konzeptioneller Neuaufbau und operative Leitung der Sushi-Bar inklusive Ablaufoptimierung",
+                job2_b2: "Entwicklung von Rezepturen und Signature-Saucen sowie Kalkulation des Wareneinsatzes",
+                job2_b3: "Umsetzung und Kontrolle der HACCP-Hygienestandards im laufenden Betrieb",
+                job3_title: "Köchin (Sushi & Asiatische Küche)",
+                job3_b1: "Verantwortung für den Sushi-Posten sowie die warme und kalte asiatische Küche bei hoher Gästezahl",
+                job3_b2: "Qualitätskontrolle beim Wareneingang, fachgerechte Lagerhaltung und Umsetzung der HACCP-Richtlinien",
+                work_vn_heading: "Berufserfahrung in Vietnam",
+                job4_title: "Sushi Headchef (Küchenleitung Sushi)",
+                job4_b1: "Gesamtverantwortung für die Sushi-Küche, Menügestaltung und saisonale Kreationen",
+                job4_b2: "Fachgerechtes Filetieren ganzer Fische, Einkaufsplanung, Kostenkontrolle und Teamführung",
+                job5_title: "Sushi Headchef & Sous Chef",
+                job5_date: "2020 – 2022 (2,5 Jahre)",
+                job5_b1: "Aufstieg von der stellvertretenden Sushi-Leitung (Nhân Sushi) zur Sushi Headchef & Sous Chef im gehobenen Fine-Dining-Restaurant Tassui",
+                job5_b2: "Operative Führung des Küchenteams, Qualitätssicherung auf Fine-Dining-Niveau und Entwicklung exklusiver Sushi- und Saucen-Kompositionen",
+                job6_title: "Sushi-Köchin (Commis bis Chef de Partie Sushi)",
+                job6_place: "Japanische Gastronomie • Vietnam",
+                job6_date: "2017 – 2020 (3 Jahre)",
+                job6_b1: "Spezialisierung auf die japanische Küche: Reis-Zubereitung, Fischzuschnitt, Nigiri, Maki und Sashimi",
+                job6_b2: "Eigenverantwortliche Führung des Hauptpostens nach zweijähriger Einarbeitung",
+                job7_title: "Köchin – Asiatische Küche & Garde Manger (Europäische Küche)",
+                job7_place: "Gehobene Gastronomie & Hotellerie • Vietnam",
+                job7_date: "2011 – 2017 (7 Jahre)",
+                job7_b1: "Europäische Küche (3 Jahre): Posten Garde Manger (Kalte Küche) sowie Herstellung ausgewählter Backwaren und Desserts",
+                job7_b2: "Asiatische Küche (4 Jahre): Einstieg als Köchin und Aufstieg zur Postenchefin (Chef de Partie) für den Salat- und Vorspeisenbereich",
+                sec_edu_tag: "Ausbildung & Anerkennung",
+                sec_edu_title: "Qualifikation & Abschlüsse",
+                edu1_title: "Staatlich anerkannte Fachkraft Küche",
+                edu1_desc: "Offizielle Gleichwertigkeitsfeststellung der Berufsqualifikation in Deutschland.",
+                edu2_title: "Staatlich geprüfte Fachausbildung im Bereich Kochkunst / Gastronomie",
+                edu2_place: "Berufsfachschule für Kochkunst, Vietnam",
+                sec_lang_tag: "Kommunikation",
+                sec_lang_title: "Sprachkenntnisse",
+                lang_vi: "Vietnamesisch",
+                lang_vi_lvl: "Muttersprache",
+                lang_de: "Deutsch",
+                lang_de_lvl: "B1-Niveau (Zertifikat in Vorb.)",
+                lang_en: "Englisch",
+                lang_en_lvl: "Gute Küchen- & Fachkenntnisse",
+                lang_zh: "Chinesisch",
+                lang_zh_lvl: "Gute Konversationskenntnisse",
+                tags_title: "Fachliche Schwerpunkte",
+                contact_tag: "Kontakt & Bewerbung",
+                contact_title: "Lassen Sie uns persönlich sprechen!",
+                contact_desc: "Ich freue mich auf ein Kennenlernen oder ein Probearbeiten in Ihrem Haus. Ein Umzug innerhalb Deutschlands ist bei Unterstützung bei der Wohnungssuche / Personalunterkunft jederzeit möglich.",
+                contact_address: "<strong>Adresse:</strong> Dortustr. 8, 14467 Potsdam",
+                contact_relocation: "<strong>Einsatzort:</strong> Bundesweit (bei Unterstützung bei der Wohnungssuche / Personalunterkunft)",
+                contact_phone_label: "Telefon / WhatsApp",
+                contact_download_btn: "Lebenslauf drucken / als PDF speichern",
+                footer_note: "Digitaler Lebenslauf & Portfolio • Stand: 04.12.2026",
+                toast_email: "E-Mail-Adresse kopiert!",
+                toast_phone: "Telefonnummer kopiert!"
+            },
+            en: {
+                nav_expertise: "Expertise",
+                nav_experience: "Experience",
+                nav_education: "Qualification",
+                nav_contact: "Contact",
+                btn_print: "CV as PDF",
+                hero_badge: "Available: 1 month after offer • Nationwide in Germany",
+                hero_greeting: "Hi, I'm",
+                hero_role: "Sushi Master / Chef de Partie – Sushi (m/f/d)",
+                hero_summary: "State-recognized <strong>Culinary Specialist (Fachkraft Küche – IHK FOSA)</strong> with over 15 years of experience in upscale gastronomy, fine dining concepts, and high-volume hospitality. Specialized in whole fish filleting, Sushi Bar setup & management, creative menu engineering, and precise food cost control under strict HACCP hygiene standards.",
+                badge_qual_label: "Recognition",
+                badge_visa_label: "Work Permit",
+                badge_loc_label: "Location",
+                badge_loc_val: "Potsdam / Nationwide*",
+                badge_exp_label: "Experience",
+                badge_exp_val: "15+ Years Culinary",
+                cta_contact: "Get in touch",
+                cta_experience: "View Career Path",
+                photo_sub: "Born 25.09.1991 • Potsdam",
+                sec_exp_tag: "Core Strengths",
+                sec_exp_title: "How I can add value to your kitchen",
+                sec_exp_sub: "Artisanal Japanese culinary precision paired with structured kitchen operations aligned with German standards.",
+                card1_title: "Fine-Dining Sushi & Sashimi",
+                card1_desc: "Mastery of sushi rice preparation, expert filleting of whole fish, and refined crafting of Nigiri, Maki, and Sashimi with uncompromising standards for freshness, knife work, and plating aesthetics.",
+                card2_title: "Sushi Bar Setup & Garde Manger",
+                card2_desc: "Conceptual setup and operational leadership of Sushi Bars, optimizing workflows during peak service. Solid background in European Cold Kitchen (Garde Manger) and foundational pastry.",
+                card3_title: "Menu Engineering & Food Cost",
+                card3_desc: "Creation of seasonal specialties and proprietary signature sauces. Accurate food cost calculation (Wareneinsatz), purchasing planning, and zero-waste inventory control.",
+                card4_title: "Team Leadership & HACCP Quality",
+                card4_desc: "Proven leadership as Sushi Head Chef and Sous Chef. Mentoring junior chefs, running high-pressure stations independently, and strict adherence to HACCP hygiene regulations.",
+                sec_work_tag: "Work Experience",
+                sec_work_title: "My Professional Journey",
+                sec_work_sub: "From classical Asian & European culinary foundations and Fine-Dining Head Chef roles in Vietnam to certified specialist in Germany.",
+                work_de_heading: "Work Experience in Germany",
+                job1_title: "Sushi Chef",
+                job1_date: "10/2026 – present",
+                job1_b1: "Preparation of high-end Sushi and Sashimi specialties in fast-paced à la carte service",
+                job1_b2: "Ensuring peak ingredient freshness, meticulous mise en place, and full compliance with hygiene regulations",
+                job2_title: "Sushi Head Chef / Sushi Bar Setup & Management",
+                job2_b1: "Conceptual launch and operational management of the Sushi Bar, including workflow optimization",
+                job2_b2: "Development of recipes and signature sauces alongside food cost (Wareneinsatz) calculation",
+                job2_b3: "Implementation and monitoring of HACCP hygiene standards during daily operations",
+                job3_title: "Chef (Sushi & Asian Cuisine)",
+                job3_b1: "In charge of the Sushi station as well as hot and cold Asian cuisine during high-volume service",
+                job3_b2: "Incoming goods quality inspection, proper cold storage management, and HACCP compliance",
+                work_vn_heading: "Work Experience in Vietnam",
+                job4_title: "Sushi Head Chef (Kitchen Lead Sushi)",
+                job4_b1: "Overall responsibility for the Sushi kitchen, menu design, and seasonal creations",
+                job4_b2: "Expert whole fish filleting, procurement planning, cost control, and kitchen team leadership",
+                job5_title: "Sushi Head Chef & Sous Chef",
+                job5_date: "2020 – 2022 (2.5 years)",
+                job5_b1: "Promoted from Deputy Sushi Lead (Nhân Sushi) to Sushi Head Chef & Sous Chef at the upscale Tassui Fine Dining restaurant",
+                job5_b2: "Operational leadership of the culinary team, fine-dining quality assurance, and crafting exclusive sushi & sauce compositions",
+                job6_title: "Sushi Chef (Commis to Chef de Partie Sushi)",
+                job6_place: "Japanese Restaurants • Vietnam",
+                job6_date: "2017 – 2020 (3 years)",
+                job6_b1: "Specialized in Japanese cuisine: sushi rice preparation, fish breakdown, Nigiri, Maki, and Sashimi",
+                job6_b2: "Promoted to independently manage the main Sushi station after two years of intensive training",
+                job7_title: "Chef – Asian Cuisine & Garde Manger (European Cuisine)",
+                job7_place: "Upscale Gastronomy & Hotels • Vietnam",
+                job7_date: "2011 – 2017 (7 years)",
+                job7_b1: "European Cuisine (3 years): Garde Manger (Cold Kitchen) station as well as preparing selected baked goods and desserts",
+                job7_b2: "Asian Cuisine (4 years): Started as Chef and promoted to Chef de Partie for salads and appetizers",
+                sec_edu_tag: "Education & Recognition",
+                sec_edu_title: "Qualifications & Diplomas",
+                edu1_title: "State-Recognized Culinary Specialist (Fachkraft Küche)",
+                edu1_desc: "Official German equivalence certification of vocational culinary qualifications.",
+                edu2_title: "State-Certified Vocational Degree in Culinary Arts / Gastronomy",
+                edu2_place: "Vocational School of Culinary Arts, Vietnam",
+                sec_lang_tag: "Communication",
+                sec_lang_title: "Languages",
+                lang_vi: "Vietnamese",
+                lang_vi_lvl: "Native",
+                lang_de: "German",
+                lang_de_lvl: "B1 Level (Certificate in progress)",
+                lang_en: "English",
+                lang_en_lvl: "Good culinary & conversational proficiency",
+                lang_zh: "Chinese (Mandarin)",
+                lang_zh_lvl: "Good conversational proficiency",
+                tags_title: "Core Culinary Skills",
+                contact_tag: "Contact & Application",
+                contact_title: "Let's connect in person!",
+                contact_desc: "I look forward to an interview or a trial shift (Probearbeiten) at your restaurant. Relocating anywhere in Germany is readily possible with support for housing search or staff accommodation.",
+                contact_address: "<strong>Address:</strong> Dortustr. 8, 14467 Potsdam, Germany",
+                contact_relocation: "<strong>Preferred Location:</strong> Nationwide in Germany (with support for housing / staff accommodation)",
+                contact_phone_label: "Phone / WhatsApp",
+                contact_download_btn: "Print CV / Save as PDF",
+                footer_note: "Digital CV & Portfolio • Updated: 04.12.2026",
+                toast_email: "Email address copied!",
+                toast_phone: "Phone number copied!"
+            },
+            zh: {
+                nav_expertise: "核心优势",
+                nav_experience: "工作经历",
+                nav_education: "资质学历",
+                nav_contact: "联系方式",
+                btn_print: "导出 PDF 简历",
+                hero_badge: "到岗时间：录用后1个月 • 德国全境可调动",
+                hero_greeting: "您好，我是",
+                hero_role: "资深寿司主厨 / 寿司部主管 (Sushi-Meisterin / Chef de Partie)",
+                hero_summary: "拥有德国官方认证资质（<strong>Fachkraft Küche – IHK FOSA</strong>），具备逾15年高端餐饮、Fine-Dining（精致餐饮）及连锁餐饮实战经验。精通整鱼开片与精细刀工、寿司吧台筹建与运营管理、创意菜单研发，以及严格遵循 HACCP 卫生标准的食材成本（Wareneinsatz）精准核算。",
+                badge_qual_label: "德国官方认证",
+                badge_visa_label: "工作居留许可",
+                badge_loc_label: "期望工作地",
+                badge_loc_val: "波茨坦 / 德国全境*",
+                badge_exp_label: "从业经验",
+                badge_exp_val: "15年以上餐饮经验",
+                cta_contact: "立即联系我",
+                cta_experience: "查看职业履历",
+                photo_sub: "1991年9月25日生 • 德国波茨坦",
+                sec_exp_tag: "核心能力",
+                sec_exp_title: "我能为您的餐厅带来什么价值",
+                sec_exp_sub: "将日本料理的匠心工艺与德国现代厨房的标准化运营管理完美结合。",
+                card1_title: "Fine-Dining 级寿司与刺身工艺",
+                card1_desc: "精通寿司醋饭烹制、整鱼专业开片分切，以及握寿司（Nigiri）、卷物（Maki）和刺身的高水准制作，对食材新鲜度、刀工与摆盘美学精益求精。",
+                card2_title: "寿司吧台筹建与西式冷菜房",
+                card2_desc: "具备从零筹建寿司吧台及优化高峰期出餐动线的实战经验；同时拥有扎实的欧式冷菜（Garde Manger）及基础烘焙甜点制作功底。",
+                card3_title: "菜单研发与食材成本控制",
+                card3_desc: "擅长研发季节限定创意菜品及独家招牌酱汁；精通食材成本核算（Wareneinsatz）、采购计划制定及高效库存管理。",
+                card4_title: "团队管理与 HACCP 卫生标准",
+                card4_desc: "拥有多年寿司主厨（Headchef）及副主厨（Sous Chef）管理经验，善于培训新人、独立掌控核心档口，并严格执行 HACCP 食品安全规范。",
+                sec_work_tag: "职业履历",
+                sec_work_title: "我的工作经历",
+                sec_work_sub: "从扎实的亚欧料理基本功、越南精致餐饮寿司主厨，到获得德国官方职业认证的专业厨师。",
+                work_de_heading: "德国工作经历",
+                job1_title: "寿司厨师 (Sushi-Köchin)",
+                job1_date: "2026年10月 – 至今",
+                job1_b1: "负责日常零点（À-la-carte）营业中高品质寿司及刺身菜品的制作与出品",
+                job1_b2: "严格把控食材新鲜度、备料（Mise en Place）标准化及厨房卫生规范执行",
+                job2_title: "寿司主厨 / 寿司吧台筹建与运营主管",
+                job2_b1: "主导新寿司吧台的概念规划、筹建落地及日常运营管理，优化出餐流程",
+                job2_b2: "研发寿司新品及招牌特调酱汁，并负责食材成本（Wareneinsatz）核算",
+                job2_b3: "在日常运营中全面落实并监督 HACCP 卫生安全标准",
+                job3_title: "厨师（寿司与亚洲料理）",
+                job3_b1: "在高客流量餐厅独立负责寿司档口以及亚洲热菜、冷菜的烹制出品",
+                job3_b2: "负责进货食材品质检验、规范化仓储管理及 HACCP 卫生准则执行",
+                work_vn_heading: "越南工作经历",
+                job4_title: "寿司主厨 (Sushi Headchef)",
+                job4_b1: "全面统筹寿司厨房日常运营、菜单设计及季节性创意菜品开发",
+                job4_b2: "负责整鱼专业开片处理、采购计划制定、成本控制及厨房团队管理",
+                job5_title: "寿司主厨 & 行政副主厨 (Sushi Headchef & Sous Chef)",
+                job5_date: "2020 – 2022（2.5年）",
+                job5_b1: "由 Nhân Sushi 副主厨晋升为高端精致餐厅 Tassui Fine Dining 的寿司主厨兼副主厨",
+                job5_b2: "负责厨房团队日常管理、Fine-Dining 级出品品控及独家寿司与酱汁组合研发",
+                job6_title: "寿司厨师（从初级厨师晋升至寿司档口主管）",
+                job6_place: "多家日料餐厅 • 越南",
+                job6_date: "2017 – 2020（3年）",
+                job6_b1: "专注日本料理核心技艺：寿司饭烹制、鱼生分切、握寿司、卷物及刺身制作",
+                job6_b2: "经过两年系统历练后，独立掌管核心寿司主档口",
+                job7_title: "厨师 – 亚洲料理 & 欧式冷菜房 (Garde Manger)",
+                job7_place: "高端餐饮与星级酒店 • 越南",
+                job7_date: "2011 – 2017（7年）",
+                job7_b1: "欧式料理（3年）：任职于西餐冷菜房（Garde Manger），并参与精选烘焙点心与甜品制作",
+                job7_b2: "亚洲料理（4年）：从基础厨师晋升为沙拉与前菜档口主管（Chef de Partie）",
+                sec_edu_tag: "教育背景与认证",
+                sec_edu_title: "职业资格与学历证书",
+                edu1_title: "德国国家认证烹饪专业人才 (Fachkraft Küche)",
+                edu1_desc: "获得德国工商大会海外技能认证机构（IHK FOSA）颁发的职业资格等效认证。",
+                edu2_title: "国家认证烹饪与餐饮管理专业毕业证书",
+                edu2_place: "越南烹饪艺术职业专科学校",
+                sec_lang_tag: "语言能力",
+                sec_lang_title: "掌握语言",
+                lang_vi: "越南语",
+                lang_vi_lvl: "母语",
+                lang_de: "德语",
+                lang_de_lvl: "B1 水平（证书备考中）",
+                lang_en: "英语",
+                lang_en_lvl: "良好的厨房专业及日常沟通能力",
+                lang_zh: "中文（普通话）",
+                lang_zh_lvl: "良好的日常会话交流能力",
+                tags_title: "专业技能标签",
+                contact_tag: "联系与应聘",
+                contact_title: "期待与您面对面交流！",
+                contact_desc: "非常期待有机会前往贵餐厅参加面试或试工（Probearbeiten）。如能协助解决租房或提供员工宿舍（Personalunterkunft），我可随时调动至德国任何城市工作。",
+                contact_address: "<strong>现居地址：</strong> Dortustr. 8, 14467 Potsdam, Germany",
+                contact_relocation: "<strong>期望工作地点：</strong> 德国全境（需协助找房或提供员工宿舍）",
+                contact_phone_label: "电话 / WhatsApp",
+                contact_download_btn: "打印简历 / 保存为 PDF",
+                footer_note: "在线个人简历与作品集 • 更新日期：2026年12月4日",
+                toast_email: "已复制电子邮箱！",
+                toast_phone: "已复制电话号码！"
+            },
+            vi: {
+                nav_expertise: "Thế mạnh",
+                nav_experience: "Kinh nghiệm",
+                nav_education: "Bằng cấp",
+                nav_contact: "Liên hệ",
+                btn_print: "Tải CV PDF",
+                hero_badge: "Sẵn sàng nhận việc: 1 tháng sau khi chốt • Toàn nước Đức",
+                hero_greeting: "Xin chào, tôi là",
+                hero_role: "Sushi-Meisterin / Bếp trưởng Quầy Sushi (Chef de Partie)",
+                hero_summary: "Đầu bếp được công nhận bằng cấp chính quy tại Đức (<strong>Fachkraft Küche – IHK FOSA</strong>) với hơn 15 năm kinh nghiệm trong lĩnh vực ẩm thực cao cấp, Fine-Dining và chuỗi nhà hàng. Chuyên sâu về kỹ thuật lọc phi-lê cá nguyên con, xây dựng & điều hành quầy Sushi, sáng tạo thực đơn và tính toán chi phí nguyên liệu theo chuẩn vệ sinh HACCP.",
+                badge_qual_label: "Công nhận tại Đức",
+                badge_visa_label: "Giấy phép lao động",
+                badge_loc_label: "Nơi làm việc",
+                badge_loc_val: "Potsdam / Toàn nước Đức*",
+                badge_exp_label: "Kinh nghiệm",
+                badge_exp_val: "15+ năm ngành bếp",
+                cta_contact: "Liên hệ ngay",
+                cta_experience: "Xem lộ trình nghề nghiệp",
+                photo_sub: "Sinh ngày 25.09.1991 • Potsdam",
+                sec_exp_tag: "Giá trị mang lại",
+                sec_exp_title: "Tôi có thể giúp gì cho nhà hàng của bạn?",
+                sec_exp_sub: "Sự tỉ mỉ chuẩn mực của nghệ thuật ẩm thực Nhật Bản kết hợp cùng quy trình quản lý bếp chặt chẽ theo tiêu chuẩn Đức.",
+                card1_title: "Sushi & Sashimi đẳng cấp Fine-Dining",
+                card1_desc: "Kỹ thuật nấu cơm Sushi chuẩn vị, lọc phi-lê cá nguyên con điêu luyện và chế biến Nigiri, Maki, Sashimi tinh tế. Đặt tiêu chuẩn cao nhất về độ tươi sống, đường cắt và thẩm mỹ.",
+                card2_title: "Xây dựng Quầy Sushi & Bếp Lạnh",
+                card2_desc: "Thiết lập vận hành quầy Sushi từ con số 0 và tối ưu quy trình phục vụ giờ cao điểm. Kinh nghiệm vững vàng ở vị trí bếp lạnh châu Âu (Garde Manger) và làm bánh/tráng miệng cơ bản.",
+                card3_title: "Phát triển Menu & Tối ưu Chi phí",
+                card3_desc: "Sáng tạo thực đơn theo mùa và các loại sốt đặc trưng (Signature-Saucen). Tính toán định lượng, giá vốn nguyên liệu (Wareneinsatz) và kiểm soát kho hàng hiệu quả.",
+                card4_title: "Quản lý Đội ngũ & Chuẩn HACCP",
+                card4_desc: "Kinh nghiệm điều hành ở vị trí Sushi Headchef và Sous Chef. Đào tạo nhân sự mới, làm chủ quầy bếp độc lập và tuân thủ nghiêm ngặt quy chuẩn vệ sinh an toàn thực phẩm HACCP.",
+                sec_work_tag: "Kinh nghiệm làm việc",
+                sec_work_title: "Lộ trình nghề nghiệp",
+                sec_work_sub: "Từ nền tảng bếp Á – Âu bài bản, vị trí Bếp trưởng Sushi Fine-Dining tại Việt Nam đến đầu bếp được công nhận bằng cấp tại Đức.",
+                work_de_heading: "Kinh nghiệm làm việc tại Đức",
+                job1_title: "Đầu bếp Sushi (Sushi-Köchin)",
+                job1_date: "10/2026 – nay",
+                job1_b1: "Chế biến các món Sushi và Sashimi cao cấp phục vụ thực đơn À-la-carte hàng ngày",
+                job1_b2: "Đảm bảo độ tươi ngon của nguyên liệu, chuẩn bị Mise en Place và tuân thủ quy định vệ sinh",
+                job2_title: "Bếp trưởng Sushi / Xây dựng & Điều hành Quầy Sushi",
+                job2_b1: "Thiết kế quy trình mới và trực tiếp điều hành quầy Sushi, tối ưu hóa tốc độ ra món",
+                job2_b2: "Phát triển công thức món ăn, sốt đặc trưng và tính toán định mức chi phí nguyên liệu (Wareneinsatz)",
+                job2_b3: "Triển khai và giám sát tiêu chuẩn vệ sinh HACCP trong suốt quá trình vận hành",
+                job3_title: "Đầu bếp (Sushi & Ẩm thực Châu Á)",
+                job3_b1: "Phụ trách chính quầy Sushi cùng bếp Á nóng/lạnh tại nhà hàng có lượng khách lớn",
+                job3_b2: "Kiểm soát chất lượng nguyên liệu đầu vào, bảo quản kho và thực hiện nghiêm quy chuẩn HACCP",
+                work_vn_heading: "Kinh nghiệm làm việc tại Việt Nam",
+                job4_title: "Bếp trưởng Sushi (Sushi Headchef)",
+                job4_b1: "Chịu trách nhiệm toàn diện cho bếp Sushi, thiết kế thực đơn và các món sáng tạo theo mùa",
+                job4_b2: "Trực tiếp lọc phi-lê cá nguyên con, lập kế hoạch nhập hàng, kiểm soát chi phí và quản lý đội ngũ",
+                job5_title: "Bếp trưởng Sushi & Bếp phó (Sous Chef)",
+                job5_date: "2020 – 2022 (2,5 năm)",
+                job5_b1: "Thăng tiến từ Phó bếp Sushi (Nhân Sushi) lên Bếp trưởng Sushi & Sous Chef tại nhà hàng cao cấp Tassui Fine Dining",
+                job5_b2: "Điều hành đội ngũ bếp, đảm bảo chất lượng chuẩn Fine-Dining và sáng tạo các công thức Sushi/sốt độc quyền",
+                job6_title: "Đầu bếp Sushi (Từ Commis đến Trưởng quầy Sushi)",
+                job6_place: "Hệ thống Nhà hàng Nhật Bản • Việt Nam",
+                job6_date: "2017 – 2020 (3 năm)",
+                job6_b1: "Chuyên sâu ẩm thực Nhật Bản: kỹ thuật nấu cơm Sushi, cắt cá, làm Nigiri, Maki và Sashimi",
+                job6_b2: "Tự chủ điều hành quầy Sushi chính sau 2 năm đào tạo chuyên sâu",
+                job7_title: "Đầu bếp – Bếp Á & Bếp Lạnh Châu Âu (Garde Manger)",
+                job7_place: "Hệ thống Nhà hàng & Khách sạn cao cấp • Việt Nam",
+                job7_date: "2011 – 2017 (7 năm)",
+                job7_b1: "Bếp Âu (3 năm): Phụ trách quầy bếp lạnh (Garde Manger) và chế biến các loại bánh, tráng miệng cơ bản",
+                job7_b2: "Bếp Á (4 năm): Khởi đầu từ vị trí đầu bếp và thăng tiến lên Trưởng quầy (Chef de Partie) khu vực Salad & Khai vị",
+                sec_edu_tag: "Học vấn & Bằng cấp",
+                sec_edu_title: "Chứng nhận & Đào tạo",
+                edu1_title: "Công nhận bằng cấp nghề chính quy tại Đức (Fachkraft Küche)",
+                edu1_desc: "Chứng nhận thẩm định tương đương bằng cấp nghề đầu bếp chính thức tại Cộng hòa Liên bang Đức.",
+                edu2_title: "Tốt nghiệp Trung cấp Nghề Kỹ thuật Chế biến Món ăn / Nấu ăn",
+                edu2_place: "Trường Trung cấp Nghề Nấu ăn, Việt Nam",
+                sec_lang_tag: "Giao tiếp",
+                sec_lang_title: "Ngoại ngữ",
+                lang_vi: "Tiếng Việt",
+                lang_vi_lvl: "Ngôn ngữ mẹ đẻ",
+                lang_de: "Tiếng Đức",
+                lang_de_lvl: "Trình độ B1 (Đang ôn thi chứng chỉ)",
+                lang_en: "Tiếng Anh",
+                lang_en_lvl: "Giao tiếp & thuật ngữ bếp tốt",
+                lang_zh: "Tiếng Trung",
+                lang_zh_lvl: "Giao tiếp hội thoại khá",
+                tags_title: "Chuyên môn kỹ thuật",
+                contact_tag: "Liên hệ & Tuyển dụng",
+                contact_title: "Rất mong được trao đổi trực tiếp cùng Quý nhà hàng!",
+                contact_desc: "Tôi luôn sẵn sàng cho một buổi phỏng vấn trực tiếp hoặc làm thử (Probearbeiten). Tôi có thể chuyển đến làm việc tại bất kỳ bang nào trên toàn nước Đức nếu được hỗ trợ tìm nhà hoặc chỗ ở cho nhân viên (Personalunterkunft).",
+                contact_address: "<strong>Địa chỉ:</strong> Dortustr. 8, 14467 Potsdam",
+                contact_relocation: "<strong>Nơi làm việc:</strong> Toàn nước Đức (Bundesweit – khi có hỗ trợ tìm nhà / chỗ ở nhân viên)",
+                contact_phone_label: "Điện thoại / WhatsApp",
+                contact_download_btn: "In CV hoặc lưu thành file PDF",
+                footer_note: "CV Trực tuyến & Hồ sơ năng lực • Cập nhật: 04.12.2026",
+                toast_email: "Đã sao chép Email!",
+                toast_phone: "Đã sao chép Số điện thoại!"
+            }
+        };
+
+        let currentLang = 'de';
+        const supportedLangs = ['de', 'en', 'zh', 'vi'];
+
+        // Hàm chuyển đổi ngôn ngữ (DE -> EN -> ZH -> VI)
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+
+            // Cập nhật trạng thái active cho cả 4 nút ngôn ngữ
+            // Lưu ý: không ghi đè các class responsive của #lang-switcher button
+            const activeClass = "px-2 sm:px-2.5 py-1.5 rounded-lg transition-all bg-white text-stone-900 shadow-sm";
+            const inactiveClass = "px-2 sm:px-2.5 py-1.5 rounded-lg transition-all text-stone-600 hover:text-stone-900";
+
+            supportedLangs.forEach(code => {
+                const btn = document.getElementById(`btn-${code}`);
+                if (btn) {
+                    btn.className = (code === lang) ? activeClass : inactiveClass;
+                }
+            });
+
+            // Cập nhật toàn bộ nội dung văn bản trên trang
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        // Hàm sao chép nhanh Email / Số điện thoại (tương thích mọi trình duyệt & iframe)
+        function copyText(text, type) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(type === 'email' ? translations[currentLang].toast_email : translations[currentLang].toast_phone);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Hiển thị thông báo Toast góc dưới màn hình
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // ===== MENU DI ĐỘNG (Mobile Drawer) =====
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('btn-menu');
+            const isOpen = menu.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            swapMenuIcon(isOpen);
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('btn-menu');
+            if (!menu.classList.contains('is-open')) return;
+            menu.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            swapMenuIcon(false);
+        }
+
+        // Đổi icon menu (☰ <-> ✕) khi mở/đóng
+        // Lưu ý: Lucide thay thế thẻ <i> bằng <svg> nên ta hiện/ẩn cả hai icon
+        function swapMenuIcon(isOpen) {
+            const openIcon = document.getElementById('icon-menu-open');
+            const closeIcon = document.getElementById('icon-menu-close');
+            if (openIcon) openIcon.classList.toggle('hidden', isOpen);
+            if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
+        }
+
+        // Đóng menu khi nhấn phím Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+
+        // Đóng menu khi bấm ra ngoài vùng menu
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('btn-menu');
+            if (!menu.classList.contains('is-open')) return;
+            if (!menu.contains(e.target) && !btn.contains(e.target)) closeMobileMenu();
+        });
+
+        // Thu gọn menu khi quay lại màn hình lớn (tránh trạng thái treo)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) closeMobileMenu();
+        });
+    </script>
+</body>
+</html>

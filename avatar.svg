@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 88 160 160" width="160" height="160" role="img" aria-label="Profile picture">
+    <defs>
+        <linearGradient id="logoBgWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF8F0"/>
+            <stop offset="55%" stop-color="#FFEAD8"/>
+            <stop offset="100%" stop-color="#FAD4BC"/>
+        </linearGradient>
+    <clipPath id="logoClip">
+        <circle cx="200" cy="168" r="80"/>
+    </clipPath>    </defs>
+    <circle cx="200" cy="168" r="80" fill="url(#logoBgWarm)"/>
+    <g clip-path="url(#logoClip)">
+
+                                    <defs>
+                                        <linearGradient id="logoBgWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFF8F0"/>
+                                            <stop offset="55%" stop-color="#FFEAD8"/>
+                                            <stop offset="100%" stop-color="#FAD4BC"/>
+                                        </linearGradient>
+                                        <linearGradient id="logoHairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#352B38"/>
+                                            <stop offset="100%" stop-color="#1E1822"/>
+                                        </linearGradient>
+                                        <linearGradient id="logoSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFE5D4"/>
+                                            <stop offset="100%" stop-color="#F7C7AE"/>
+                                        </linearGradient>
+                                        <linearGradient id="logoCoatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFFFFF"/>
+                                            <stop offset="100%" stop-color="#F1EFEA"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Nền pastel & Vòng hào quang trang trí -->
+                                    
+                                    <circle cx="200" cy="185" r="128" fill="#FFFFFF" opacity="0.65"/>
+                                    <circle cx="200" cy="185" r="112" fill="none" stroke="#F26440" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.35"/>
+
+                                    <!-- Hoa anh đào & chi tiết trang trí lơ lửng -->
+                                    <g opacity="0.7">
+                                        <circle cx="72" cy="95" r="5" fill="#F8A599"/>
+                                        <circle cx="332" cy="115" r="6" fill="#F8A599"/>
+                                        <circle cx="315" cy="72" r="3.5" fill="#F26440"/>
+                                        <circle cx="88" cy="160" r="3.5" fill="#E89B3C"/>
+                                    </g>
+
+                                    <!-- Tóc sau (Búi tóc gọn gàng kiểu đầu bếp Nhật) -->
+                                    <circle cx="200" cy="92" r="34" fill="url(#logoHairGrad)"/>
+                                    <path d="M132 165 C128 215, 138 255, 152 275 L248 275 C262 255, 272 215, 268 165 Z" fill="url(#logoHairGrad)"/>
+
+                                    <!-- Cổ & Bóng đổ cổ -->
+                                    <rect x="184" y="218" width="32" height="42" rx="12" fill="url(#logoSkinGrad)"/>
+                                    <path d="M184 224 Q200 235 216 224 L216 236 Q200 245 184 236 Z" fill="#E6B095" opacity="0.6"/>
+
+                                    <!-- Trang phục đầu bếp Nhật truyền thống (Happi / Chef Coat trắng viền xanh navy & đỏ san hô) -->
+                                    <path d="M98 395 C102 305, 136 266, 178 256 L222 256 C264 266, 298 305, 302 395 Z" fill="url(#logoCoatGrad)" stroke="#E2DDD5" stroke-width="2"/>
+                                    <!-- Cổ áo đắp chéo kiểu Nhật (Kimono Collar) -->
+                                    <path d="M174 256 L204 318 L188 326 L160 264 Z" fill="#1E293B"/>
+                                    <path d="M226 256 L194 318 L210 326 L240 264 Z" fill="#1E293B"/>
+                                    <path d="M168 258 L200 314 L232 258" fill="none" stroke="#F26440" stroke-width="3.5" stroke-linecap="round"/>
+
+                                    <!-- Khuôn mặt Anime hiền hậu, rạng rỡ -->
+                                    <path d="M144 152 C144 114, 256 114, 256 152 C256 196, 232 228, 200 230 C168 228, 144 196, 144 152 Z" fill="url(#logoSkinGrad)"/>
+
+                                    <!-- Tai -->
+                                    <ellipse cx="142" cy="172" rx="7" ry="12" fill="#F7C7AE"/>
+                                    <ellipse cx="258" cy="172" rx="7" ry="12" fill="#F7C7AE"/>
+
+                                    <!-- Mái tóc trước & Tóc mai ôm mặt -->
+                                    <path d="M140 158 C140 105, 260 105, 260 158 C254 134, 240 128, 226 146 C218 130, 206 128, 198 148 C188 130, 174 128, 166 146 C154 130, 144 136, 140 158 Z" fill="url(#logoHairGrad)"/>
+                                    <path d="M142 152 C138 182, 145 208, 155 220 C150 198, 149 175, 152 158 Z" fill="url(#logoHairGrad)"/>
+                                    <path d="M258 152 C262 182, 255 208, 245 220 C250 198, 251 175, 248 158 Z" fill="url(#logoHairGrad)"/>
+
+                                    <!-- Khăn buộc đầu đầu bếp Nhật (Hachimaki) -->
+                                    <path d="M142 126 Q200 116 258 126 L256 141 Q200 131 144 141 Z" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1.5"/>
+                                    <!-- Biểu tượng mặt trời / chấm tròn đỏ san hô trên khăn -->
+                                    <circle cx="200" cy="128" r="6" fill="#F26440"/>
+                                    <!-- Nút thắt khăn bên cạnh -->
+                                    <path d="M256 130 L272 122 L268 135 Z" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
+                                    <path d="M256 135 L274 143 L266 149 Z" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
+
+                                    <!-- Chân mày & Đôi mắt Anime long lanh -->
+                                    <path d="M161 156 Q172 151 183 155" fill="none" stroke="#352B38" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M217 155 Q228 151 239 156" fill="none" stroke="#352B38" stroke-width="2.2" stroke-linecap="round"/>
+
+                                    <!-- Mắt trái -->
+                                    <ellipse cx="172" cy="171" rx="10" ry="11.5" fill="#2A212C"/>
+                                    <ellipse cx="172" cy="173" rx="7.5" ry="8" fill="#5B3A29"/>
+                                    <circle cx="168.5" cy="167" r="3.2" fill="#FFFFFF"/>
+                                    <circle cx="175.5" cy="175" r="1.6" fill="#FFFFFF"/>
+                                    <path d="M160 168 Q172 158 184 168" fill="none" stroke="#1E1822" stroke-width="2.6" stroke-linecap="round"/>
+
+                                    <!-- Mắt phải -->
+                                    <ellipse cx="228" cy="171" rx="10" ry="11.5" fill="#2A212C"/>
+                                    <ellipse cx="228" cy="173" rx="7.5" ry="8" fill="#5B3A29"/>
+                                    <circle cx="224.5" cy="167" r="3.2" fill="#FFFFFF"/>
+                                    <circle cx="231.5" cy="175" r="1.6" fill="#FFFFFF"/>
+                                    <path d="M216 168 Q228 158 240 168" fill="none" stroke="#1E1822" stroke-width="2.6" stroke-linecap="round"/>
+
+                                    <!-- Má hồng nhẹ & Nụ cười tự tin -->
+                                    <ellipse cx="158" cy="187" rx="8" ry="4.5" fill="#F26440" opacity="0.28"/>
+                                    <ellipse cx="242" cy="187" rx="8" ry="4.5" fill="#F26440" opacity="0.28"/>
+                                    <path d="M198 184 L196 190 L200 191" fill="none" stroke="#D99B7E" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M190 202 Q200 211 210 202" fill="none" stroke="#C96452" stroke-width="2.5" stroke-linecap="round"/>
+
+                                    <!-- Khay gỗ Sushi (Geta) cầm trên tay với Nigiri cá hồi & trứng -->
+                                    
+                                
+    </g>
+    <circle cx="200" cy="168" r="79" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+</svg>
